@@ -30,7 +30,7 @@ Diante da ampla gama de serviços atualmente disponíveis, percebe-se a dificuld
 
 Para ilustrar, segundo INEP, em 2023 cerca de 6 mil pessoas dentro do espectro autista estavam matriculadas no ensino médio, ou seja, um aumento de 500% em relação aos registrados em 2017. Nesse sentido, observa-se a clara necessidade de atender e auxiliar no aprendizado desses usuários de uma educação de qualidade.
 
-Diante disso, surge a ideia do “NeuroPlay” que é uma aplicação dedicada a fornecer auxílio no aprendizado de crianças neuro divergentes e atender a necessidade de acesso a serviços especializados nessa área. Dessa forma, o usuário ou o seu tutor pode acessar atividades e contextos criativos e interativos que auxiliam na alfabetização dessas crianças.
+Diante disso, surge a ideia do “NeuroPlay 2.0” que é uma aplicação dedicada a fornecer auxílio no aprendizado de crianças neuro divergentes e atender a necessidade de acesso a serviços especializados nessa área. Dessa forma, o usuário ou o seu tutor pode acessar atividades e contextos criativos e interativos que auxiliam na alfabetização dessas crianças.
 
 Dessarte, dentro do contexto de aprendizado da PUC Minas, esse projeto pode proporcionar um amplo aprendizado sobre as características e importância de desenvolvimento de aplicações para usuários que necessitam de acessibilidade, assim como, as peculiaridades de desenvolvimento dessas aplicações.
 
