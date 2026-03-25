@@ -67,7 +67,7 @@ Todos programam.
 Os papéis abaixo são apenas para organização do time.
 
 - 👨‍💻 **Tech Lead (Git Master)**  
-  Responsável pelo repositório e merges.
+  Responsável pelo repositório e merge.
 
 - 🗄️ **Arquiteto de Dados (DBA Guard)**  
   Responsável pela modelagem e padronização do banco.
@@ -82,10 +82,10 @@ Os papéis abaixo são apenas para organização do time.
 
 ##  Definição dos Papéis – Sprint 1
 
-- 👨‍💻 Tech Lead:
-- 🗄️ Arquiteto de Dados:
-- 🧪 Gerente de Qualidade:
-- 📋 Facilitador Ágil:
+- 👨‍💻 Tech Lead: Gbrielle
+- 🗄️ Arquiteto de Dados: Ludmilla
+- 🧪 Gerente de Qualidade: Ingrid
+- 📋 Facilitador Ágil: Henrique
 
 > Caso os papéis mudem nas próximas Sprints, atualizar neste documento.
 
@@ -135,10 +135,10 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|             |        | Preencher Visão do Produto, ODS e Backlog no README | 12/03 | 15/03 | ❌ |
-|             |        | Criar instância do Banco de Dados | 12/03 | 16/03 | ❌ |
-|             |        | Criar repositório e estruturar pastas | 12/03 | 18/03 | ❌ |
-|             |        | Criar tela Hello World conectada à API | 15/03 | 20/03 | ❌ |
+|       Ingrid      |        | Preencher Visão do Produto, ODS e Backlog no README | 25/03 | 25/03 | ✔️ |
+|        Henrique     |        | Criar instância do Banco de Dados | 25/03 | 30/03 | ✔️ |
+|      Ludmilla       |        | Criar repositório e estruturar pastas | 12/03 | 18/03 | ✔️ |
+|         Gabrielle    |        | Criar tela Hello World conectada à API | 15/03 | 20/03 | ✔️ |
 
 ---
 
