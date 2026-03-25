@@ -1,10 +1,10 @@
-# TÍTULO DO PROJETO
+# NeuroPlay 2.0
 
-`CURSO`
+`CURSO`: ANÁLISE E DESENVOLVIMENTO DE SISTEMAS
 
-`DISCIPLINA`
+`DISCIPLINA`: APLICAÇÕES INOVADORAS
 
-`SEMESTRE`
+`SEMESTRE`: 1.2026
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
 
@@ -12,14 +12,16 @@ ODS Alinhados:
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Gabriel Filipe Azevedo Montalvao
+* Gabrielle Oliveira Pires
+*  Henrique de Souza Evangelista
+* Ingrid Lorrane Esteves da Silva
+* Ludmilla Caroline Gomes Dutra
+* Sara Jessica Araujo
 
 ## Orientador
 
-* Nome completo do professor 1
+* Cleia Marcia Gomes Amaral
 
 ## Instruções de utilização
 
