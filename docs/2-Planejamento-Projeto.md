@@ -131,25 +131,30 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 ---
 
-# 🟢 Sprint 1 – Setup
+# 🟢 Sprint 1 – Introdução - Definição da ideia
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|       Ingrid      |        | Preencher Visão do Produto, ODS e Backlog no README | 25/03 | 25/03 | ✔️ |
-|        Henrique     |        | Criar instância do Banco de Dados | 25/03 | 30/03 | ✔️ |
-|      Ludmilla       |        | Criar repositório e estruturar pastas | 12/03 | 18/03 | ✔️ |
-|         Gabrielle    |        | Criar tela Hello World conectada à API | 15/03 | 20/03 | ✔️ |
+|       Ingrid      |        | Introdução | 25/03 | 25/03 | ✔️ |
+|        Henrique     |        | Contextualização | 25/03 | 30/03 | ✔️ |
+|      Ludmilla       |        | Problema | 12/03 | 18/03 | ✔️ |
+|         Gabrielle    |        | Objetivo Geral | 15/03 | 20/03 | ✔️ |
+|         Sara    |        | Objetivo Especifico | 15/03 | 20/03 | ✔️ |
+|         Gabriel    |        | Justigicativas | 15/03 | 20/03 | ✔️ |
+|         Ludmilla    |        | Participantes do Processo | 15/03 | 20/03 | ✔️ |
 
 ---
 
-# 🟡 Sprint 2 – MVP
+# 🟡 Sprint 2 – Projeto da Solução - Especificação dos requisitos
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|             |        | Gerar Script do Banco de Dados | 21/03 | 24/03 | ❌ |
-|             |        | Desenvolver Fatia 1 (BD + API + Tela) | 22/03 | 30/03 | ❌ |
-|             |        | Documentar Requisitos do MVP | 25/03 | 02/04 | ❌ |
-|             |        | Revisão técnica e Merge | 02/04 | 05/04 | ❌ |
+|   Gabrielle          |        | Requisitos Funcionais | 08/04 | 08/04 | ✔️ |
+|    Ingrid         |        | Histórias dos Usuários | 08/04 | 08/04 | ✔️ |
+|      Gabrielle       |        | Requisitos Não Funcionais | 08/04 | 08/04 | ✔️ |
+|      Gabrielle       |        | Restrições do Projeto | 08/04 | 08/04 | ✔️ |
+|      Ludmilla       |        | Regras de Negócio | 08/04 | 08/04 | 📝 |
+
 
 ---
 
