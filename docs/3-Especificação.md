@@ -88,29 +88,18 @@
 ---
 ## 3.5 Regras de Negócio
 
-> Regras de Negócio definem as condições e políticas que o sistema deve seguir para garantir o correto funcionamento alinhado ao negócio.  
->  
-> Elas indicam **quando** e **como** certas ações devem ocorrer, usando o padrão:  
->  
-> **Se (condição) for verdadeira, então (ação) deve ser tomada.**  
->  
-> Exemplo:  
-> - "Um usuário só poderá finalizar um cadastro se todos os dados forem inseridos e validados com sucesso."  
->  
-> Também pode ser escrito assim (if/then):  
-> - "Se o usuário tem saldo acima de X, então a opção de empréstimo estará liberada."
-
----
-
- A tabela abaixo deve ser preenchida com as regras de negócio que **impactam seu projeto**. Os textos no quadro são apenas ilustrativos.
-
 |ID    | Regra de Negócio                                                       |
-|-------|-----------------------------------------------------------------------|
-|RN-01 | Usuário só pode cadastrar até 10 tarefas por dia.                      |
-|RN-02 | Apenas administradores podem alterar permissões de usuários.           |
-|RN-03 | Tarefas vencidas devem ser destacadas em vermelho no sistema.          |
-|RN-04 | *(Descreva aqui a restrição 4 do seu projeto)*                         |
-|RN-05 | *(Descreva aqui a restrição 5 do seu projeto)*                         |
+|------|-----------------------------------------------------------------------|
+|RN-01 | Se o usuário for uma criança, então o cadastro deve ser realizado obrigatoriamente por um responsável ou profissional. |
+|RN-02 | Ao realizar o cadastro, obrigatoriamente deverá informar dados válidos (nome, e-mail e senha e comprovante do responsavel/profissional). |
+|RN-03 | Se o usuário concluir uma atividade corretamente, então o sistema deve liberar recompensas e avançar o nível.          |
+|RN-04 | Se o usuário errar uma atividade, então o sistema deve exibir uma mensagem encorajadora e permitir nova tentativa.      |
+|RN-05 | Se o usuário concluir atividades ou níveis, então o sistema deve registrar seu desempenho e atualizar seu progresso. |
+|RN-06 | Se o responsável/profissional acessar o perfil do aluno, então o sistema deve exibir o progresso e desempenho nas atividades.  |
+|RN-07 | Se o usuário atingir determinado número de acertos, então novas atividades ou níveis devem ser desbloqueados.            |
+|RN-08 | Se o usuário utilizar comandos de voz, então o sistema deve interpretar e executar a ação correspondente.            |
+|RN-09 | Se um novo aluno for cadastrado por um profissional, então o sistema deve criar um perfil individual com armazenamento de progresso. |
+
 
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
 
