@@ -149,14 +149,16 @@ Elas podem envolver:
 
 | ID  | Restrição |
 |-----|-----------|
-| R-01 | O projeto deverá ser entregue até o final do semestre. |
-| R-02 | O sistema deve funcionar apenas dentro da rede interna da empresa. |
-| R-03 | O software deve ser compatível com Windows e Linux. |
-| R-04 | (Descreva aqui a restrição 4 do seu projeto) |
-| R-05 | (Descreva aqui a restrição 5 do seu projeto) |
-| R-06 | (Descreva aqui a restrição 6 do seu projeto) |
-| R-07 | (Descreva aqui a restrição 7 do seu projeto) |
-| R-08 | (Descreva aqui a restrição 8 do seu projeto) |
+|01| O software deve ser compatível com Windows e Linux.     |
+|02| O sistema deve ser desenvolvido utilizando React e MySQL.|
+|03| Implementação de sistema de pontos, recompensas e ranking.|
+|04| O conteúdo deve ser desenvolvido por especialistas para garantir precisão gramatical e contextual.|
+|05| Evitar vieses culturais e oferecer exemplos que representem diferentes realidades.|
+|06| Não utilizar materiais protegidos sem  permissão.|
+|07| Simplicidade para que usuários possam utilizar sem dificuldade.|
+|08| Evitar que os usuários desistam ao longo do aprendizado.|
+|09| Proteção contra fraudes e vazamentos de dados.|
+|10| Custos com hospedagem e manutenção da plataforma.|
 
 ---
 ## 3.5 Regras de Negócio
