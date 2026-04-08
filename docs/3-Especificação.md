@@ -159,6 +159,8 @@ Elas podem envolver:
 |08| Evitar que os usuários desistam ao longo do aprendizado.|
 |09| Proteção contra fraudes e vazamentos de dados.|
 |10| Custos com hospedagem e manutenção da plataforma.|
+|11| O sistema deve disponibilizar audio e gravação de audio para inclusão.|
+|12| O sistema não pode estar disponivel apenas localmente.|
 
 ---
 ## 3.5 Regras de Negócio
