@@ -29,16 +29,18 @@ Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
 
 | ID    | Descrição do Requisito | Prioridade |
 |-------|------------------------|------------|
-| RF-01 | O sistema deve permitir que os usuários criem uma conta informando nome, e-mail, senha e endereço. | 🔴 ALTA |
-| RF-02 | O sistema deve permitir que os usuários adicionem produtos ao carrinho de compras. | 🟡 MÉDIA |
-| RF-03 | (Descreva aqui o requisito funcional 3 do seu sistema) | (Alta/Média/Baixa) |
-| RF-04 | (Descreva aqui o requisito funcional 4 do seu sistema) | (Alta/Média/Baixa) |
-| RF-05 | (Descreva aqui o requisito funcional 5 do seu sistema) | (Alta/Média/Baixa) |
-| RF-06 | (Descreva aqui o requisito funcional 6 do seu sistema) | (Alta/Média/Baixa) |
-| RF-07 | (Descreva aqui o requisito funcional 7 do seu sistema) | (Alta/Média/Baixa) |
-| RF-08 | (Descreva aqui o requisito funcional 8 do seu sistema) | (Alta/Média/Baixa) |
-| RF-09 | (Descreva aqui o requisito funcional 9 do seu sistema) | (Alta/Média/Baixa) |
-| RF-10 | (Descreva aqui o requisito funcional 10 do seu sistema) | (Alta/Média/Baixa) |
+|RF-001| Realizar cadastro |    ALTA    | 
+|RF-002| Disponibilizar jogos simples, intuitivos e objetivos  |    ALTA   |
+|RF-003| Utilizar cores mais leves  |    MÉDIA   |
+|RF-004| Salvar a progressão do aluno  |    ALTA   |
+|RF-005| Atualizar as recompensas na medida que sobe de nível  |    ALTA   |
+|RF-006| Apresentar mensagens de erro ou sucesso, com mensagens encorajadoras   |    MÉDIA   |
+|RF-007| Apresentar atividades que ajudem na alfabetização   |    ALTA   |
+|RF-008| Permitir que o usuário recupere a senha  |    MÉDIA   |
+|RF-009| Adicionar novos alunos no perfil do profissional |    ALTA   |
+|RF-010| Disponibilizar relatórios dos alunos no perfil do profissional |    ALTA   |
+|RF-011| Poder atualizar foto e outras informações do perfil |    MÉDIA   |
+|RF-012| Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA   |
 
 ---
 
@@ -115,12 +117,16 @@ Eles garantem a qualidade da solução.
 
 | ID     | Descrição do Requisito | Prioridade |
 |--------|------------------------|------------|
-| RNF-01 | O sistema deve carregar as páginas em até 3 segundos. | 🟡 MÉDIA |
-| RNF-02 | O sistema deve proteger as informações dos clientes por meio de criptografia. | 🔴 ALTA |
-| RNF-03 | (Descreva aqui o requisito não funcional 3 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-04 | (Descreva aqui o requisito não funcional 4 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-05 | (Descreva aqui o requisito não funcional 5 do seu sistema) | (Alta/Média/Baixa) |
-| RNF-06 | (Descreva aqui o requisito não funcional 6 do seu sistema) | (Alta/Média/Baixa) |
+|RNF-001| O sistema deve ser responsivo para rodar em dispositivos moveis e desktops. |    ALTA  | 
+|RNF-002| Deve processar requisições do usuário em no máximo 3s.            |    ALTA  | 
+|RNF-003| O sistema deve seguir a LGPD para proteção dos Dados.            |    ALTA  | 
+|RNF-004| O sistema deve ser bem documentado para facilitar manutenções.             |    MÉDIA  | 
+|RNF-005| Deve ser devensolvido em código limpo e com boas práticas de desenvolvimento.          |    MÉDIA  | 
+|RNF-006| O sistema deve oferecer uma interface amigável e intuitiva para os usuários.            |    ALTA  | 
+|RNF-007| O sistema deve ser compatível com diferentes navegadores e sistemas operacionais.           |    BAIXA  | 
+|RNF-008| O sistema deve ser inclusivo, disponibilizando audio nas atividades e descrições           |    ALTA  | 
+|RNF-009| O sistema deve estar hospedado e ser acessível por qualquer rede ou dispositivo.           |    ALTA  | 
+|RNF-010| O sistema deve possuir um banco de dados em nuvem acessível.           |    ALTA  | 
 
 ---
 
