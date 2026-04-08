@@ -5,13 +5,6 @@
 
 # 3.1 Requisitos Funcionais
 
-Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
-
-📌 Cada requisito deve:
-- Representar uma funcionalidade única
-- Ser claro e objetivo
-- Orientar diretamente o desenvolvimento
-
 ---
 
 ## Tabela de Requisitos Funcionais
@@ -52,16 +45,6 @@ Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
 
 # 3.3 Requisitos Não Funcionais
 
-Os **Requisitos Não Funcionais (RNF)** definem características de qualidade do sistema, como:
-
-- ⚡ Desempenho  
-- 🔒 Segurança  
-- 🎨 Usabilidade  
-- 📈 Escalabilidade  
-- 🌐 Compatibilidade  
-
-Eles garantem a qualidade da solução.
-
 ---
 
 ## Tabela de Requisitos Não Funcionais
@@ -82,17 +65,6 @@ Eles garantem a qualidade da solução.
 ---
 
 # 3.4 Restrições do Projeto
-
-📌 **Restrições** são limitações externas impostas ao projeto.
-
-Elas podem envolver:
-- 📅 Prazo
-- 🖥️ Tecnologia obrigatória ou proibida
-- 🌐 Ambiente de execução
-- 📜 Normas legais
-- 🏢 Políticas institucionais
-
-⚠️ Diferente dos RNFs, as restrições impõem **limites fixos** ao projeto.
 
 ---
 
