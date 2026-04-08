@@ -1,17 +1,6 @@
 
 # 3. Especificações do Projeto
 
-📌 **Pré-requisito:** Planejamento do Projeto (Cronograma e Sprints definidos).
-
-Nesta seção serão detalhados:
-
-- ✅ Requisitos Funcionais  
-- ✅ Histórias de Usuário  
-- ✅ Requisitos Não Funcionais  
-- ✅ Restrições do Projeto  
-
-O objetivo é organizar claramente as funcionalidades, qualidades e limites da solução.
-
 ---
 
 # 3.1 Requisitos Funcionais
@@ -46,56 +35,18 @@ Os **Requisitos Funcionais (RF)** descrevem o que o sistema deve fazer.
 
 # 3.2 Histórias de Usuário
 
-Cada história deve seguir o padrão ensinado na disciplina:
-
-> **Como** [persona],  
-> **eu quero** [funcionalidade],  
-> **para que** [benefício].
-
-⚠️ **ATENÇÃO:**  
-Cada História de Usuário deve estar associada a um Requisito Funcional específico (RF-XX).
-
----
-
-## Exemplos
-
-**História 1 (relacionada ao RF-01):**  
-Como usuário, quero registrar minhas tarefas para não esquecer de fazê-las.
-
-**História 2 (relacionada ao RF-02):**  
-Como administrador, quero alterar permissões para controlar o acesso ao sistema.
-
----
-
-## Histórias do Projeto
-
----
-
-### História 1 (relacionada ao RF-01)
-
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
-
----
-
-### História 2 (relacionada ao RF-02)
-
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
-
----
-
-### História 3 (relacionada ao RF-__)
-
-Como __________________________________________  
-Eu quero _______________________________________  
-Para que _______________________________________
-
----
-
-> 💡 Dica: Agrupe as histórias por módulo (Cadastro, Relatórios, Pagamentos, etc.) para melhor organização.
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |Vinculado ... `RF`                 |
+|--------------------|------------------------------------|----------------------------------------|----------------------------------------|
+|Lucas, 10 anos  | Identificar sentimentos          | Entender e aceitar melhor meus sentimentos               | RF 2 e 6           |
+|Jessica, 32 anos       | Auxiliar minha filha na educação escolar                | Reforçar a introdução ao aprendizado da educação básica | RF 2, 4 e 7               |
+|  Mateus, 26 anos             | Ajudar meus pacientes a identificar sentimentos           | Auxiliar no entendimento de sentimentos               | RF 2, 9 e 10             |
+|  Sofia, 7 anos              | Manter o foco nas atividades e aprender brincando                 | Melhorar a concentração | RF 2, 3 e 5              |
+|  Rafael, 9 anos            | Aprender com jogos interativos e coloridos                 | Aprender ler e escrever | RF  2 e 7             |
+|  Ana Clara, 27 anos             | Aprender brincando com jogos interativos                | tornar o aprendizado mais dinâmico | RF 2 e 5            |
+|  Marcos, 7 anos           | Encontrar atividades tranquilas e divertidas                | Ajudar no foco e aprendizado | RF 2 e 3               |
+|  Mariana, 24 anos             | Auxiliar com jogos de maneira lúdica e envolvente                | Estimular o desenvolvimento da fala  |RF 2 e 6              |
+| Pedro, 11 anos             | Praticar e melhorar minha comunicação                | Interagir socialmente e entender emoções  | RF 2 e 6              |
+|  Fernanda, 36 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
 
 ---
 
