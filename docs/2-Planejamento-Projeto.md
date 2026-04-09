@@ -140,7 +140,7 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 |      Ludmilla       |        | Problema | 12/03 | 18/03 | ✔️ |
 |         Gabrielle    |        | Objetivo Geral | 15/03 | 20/03 | ✔️ |
 |         Sara    |        | Objetivo Especifico | 15/03 | 20/03 | ✔️ |
-|         Gabriel    |        | Justigicativas | 15/03 | 20/03 | ✔️ |
+|         Gabriel    |        | Justificativas | 15/03 | 20/03 | ✔️ |
 |         Ludmilla    |        | Participantes do Processo | 15/03 | 20/03 | ✔️ |
 
 ---
