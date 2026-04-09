@@ -101,7 +101,8 @@
 |  Mariana, 24 anos             | Auxiliar com jogos de maneira lúdica e envolvente                | Estimular o desenvolvimento da fala  |RF 2 e 6              |
 | Pedro, 11 anos             | Praticar e melhorar minha comunicação                | Interagir socialmente e entender emoções  | RF 2 e 6              |
 |  Fernanda, 36 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
-|  João, 6 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
+|  João, 6 anos              | Melhorar a dicção                 | Desenvolver sua dicção de maneira fácil e tranquila | RF 12            |
+|  Cida, 46 anos              | Acompanhar o desenvolvimento do seu filho                  | Acompanhar as atividades que a terapeuta recomendou de casa | RNF 09 e 10            |
 
 ---
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
