@@ -82,7 +82,7 @@ Os papéis abaixo são apenas para organização do time.
 
 ##  Definição dos Papéis – Sprint 1
 
-- 👨‍💻 Tech Lead: Gbrielle
+- 👨‍💻 Tech Lead: Gabrielle
 - 🗄️ Arquiteto de Dados: Ludmilla
 - 🧪 Gerente de Qualidade: Ingrid
 - 📋 Facilitador Ágil: Henrique
