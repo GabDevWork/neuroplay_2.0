@@ -1,12 +1,8 @@
 
 # 3. Especificações do Projeto
-
 ---
-
 # 3.1 Requisitos Funcionais
-
 ---
-
 ## Tabela de Requisitos Funcionais
 
 | ID    | Descrição do Requisito | Prioridade |
@@ -24,29 +20,9 @@
 |RF-011| Poder atualizar foto e outras informações do perfil |    MÉDIA   |
 |RF-012| Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA   |
 
+
+# 3.2 Requisitos Não Funcionais
 ---
-
-# 3.2 Histórias de Usuário
-
-|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |Vinculado ... `RF`                 |
-|--------------------|------------------------------------|----------------------------------------|----------------------------------------|
-|Lucas, 10 anos  | Identificar sentimentos          | Entender e aceitar melhor meus sentimentos               | RF 2 e 6           |
-|Jessica, 32 anos       | Auxiliar minha filha na educação escolar                | Reforçar a introdução ao aprendizado da educação básica | RF 2, 4 e 7               |
-|  Mateus, 26 anos             | Ajudar meus pacientes a identificar sentimentos           | Auxiliar no entendimento de sentimentos               | RF 2, 9 e 10             |
-|  Sofia, 7 anos              | Manter o foco nas atividades e aprender brincando                 | Melhorar a concentração | RF 2, 3 e 5              |
-|  Rafael, 9 anos            | Aprender com jogos interativos e coloridos                 | Aprender ler e escrever | RF  2 e 7             |
-|  Ana Clara, 27 anos             | Aprender brincando com jogos interativos                | tornar o aprendizado mais dinâmico | RF 2 e 5            |
-|  Marcos, 7 anos           | Encontrar atividades tranquilas e divertidas                | Ajudar no foco e aprendizado | RF 2 e 3               |
-|  Mariana, 24 anos             | Auxiliar com jogos de maneira lúdica e envolvente                | Estimular o desenvolvimento da fala  |RF 2 e 6              |
-| Pedro, 11 anos             | Praticar e melhorar minha comunicação                | Interagir socialmente e entender emoções  | RF 2 e 6              |
-|  Fernanda, 36 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
-
----
-
-# 3.3 Requisitos Não Funcionais
-
----
-
 ## Tabela de Requisitos Não Funcionais
 
 | ID     | Descrição do Requisito | Prioridade |
@@ -63,11 +39,19 @@
 |RNF-010| O sistema deve possuir um banco de dados em nuvem acessível.           |    ALTA  | 
 
 ---
+# 3.1 Requisitos Adicionais
+---
+## Tabela de Requisitos Adicionais
 
-# 3.4 Restrições do Projeto
+| ID    | Tipo do Requisito | Descrição do Requisito | Prioridade | 
+|-------|-------------------| -----------------------|------------|
+|RF-012 | Funcional | Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA    | 
+|RNF-009| Não Funcional | O sistema deve estar hospedado e ser acessível por qualquer rede ou dispositivo.           |    ALTA  | 
+|RNF-010| Não Funcional | O sistema deve possuir um banco de dados em nuvem acessível.           |    ALTA  | 
 
 ---
-
+# 3.3 Restrições do Projeto
+---
 ## Tabela de Restrições
 
 | ID  | Restrição |
@@ -86,7 +70,8 @@
 |12| O sistema não pode estar disponivel apenas localmente.|
 
 ---
-## 3.5 Regras de Negócio
+## 3.4 Regras de Negócio
+---
 
 |ID    | Regra de Negócio                                                       |
 |------|-----------------------------------------------------------------------|
@@ -100,7 +85,25 @@
 |RN-08 | Se o usuário utilizar comandos de voz, então o sistema deve interpretar e executar a ação correspondente.            |
 |RN-09 | Se um novo aluno for cadastrado por um profissional, então o sistema deve criar um perfil individual com armazenamento de progresso. |
 
+---
+# 3.5 Histórias de Usuário
+---
 
+|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |Vinculado ... `RF`                 |
+|--------------------|------------------------------------|----------------------------------------|----------------------------------------|
+|Lucas, 10 anos  | Identificar sentimentos          | Entender e aceitar melhor meus sentimentos               | RF 2 e 6           |
+|Jessica, 32 anos       | Auxiliar minha filha na educação escolar                | Reforçar a introdução ao aprendizado da educação básica | RF 2, 4 e 7               |
+|  Mateus, 26 anos             | Ajudar meus pacientes a identificar sentimentos           | Auxiliar no entendimento de sentimentos               | RF 2, 9 e 10             |
+|  Sofia, 7 anos              | Manter o foco nas atividades e aprender brincando                 | Melhorar a concentração | RF 2, 3 e 5              |
+|  Rafael, 9 anos            | Aprender com jogos interativos e coloridos                 | Aprender ler e escrever | RF  2 e 7             |
+|  Ana Clara, 27 anos             | Aprender brincando com jogos interativos                | tornar o aprendizado mais dinâmico | RF 2 e 5            |
+|  Marcos, 7 anos           | Encontrar atividades tranquilas e divertidas                | Ajudar no foco e aprendizado | RF 2 e 3               |
+|  Mariana, 24 anos             | Auxiliar com jogos de maneira lúdica e envolvente                | Estimular o desenvolvimento da fala  |RF 2 e 6              |
+| Pedro, 11 anos             | Praticar e melhorar minha comunicação                | Interagir socialmente e entender emoções  | RF 2 e 6              |
+|  Fernanda, 36 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
+|  João, 6 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
+
+---
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
 
 ---
