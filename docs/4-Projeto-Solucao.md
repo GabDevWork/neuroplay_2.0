@@ -10,13 +10,9 @@
 
 ## 4.1 Arquitetura da Solução (Sprint 1 e 2)
 
-Apresente um **diagrama macro** demonstrando como os componentes do sistema se comunicam.
+A arquitetura da aplicação Neuroplay pode ser iniciada com o usuário acessando a aplicação via navegador web. Na página de acesso, o usuário digita login e senha. Em seguida, a aplicação acessa o servidor enviando requisições, que faz a conexão com a API validando usuario, senha, perguntas e atividades no banco de dados no MySQL Workbench.
 
-A arquitetura deve refletir o modelo de **fatias verticais**, evidenciando o fluxo:
-
-**Front-end → API (Back-end) → Banco de Dados**
-
-Semelhante à imagem abaixo:
+Diagrama de Arquitetura:
 
 ![Exemplo de Arquitetura](https://uds.com.br/blog/wp-content/uploads/2024/09/Imagem-1-Comparativo-ilustrativo-das-diferencas-entre-front-end-e-back-end.jpg)
 
