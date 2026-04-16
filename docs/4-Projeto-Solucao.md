@@ -14,7 +14,7 @@ A arquitetura da aplicação Neuroplay pode ser iniciada com o usuário acessand
 
 Diagrama de Arquitetura:
 
-![Exemplo de Arquitetura](https://uds.com.br/blog/wp-content/uploads/2024/09/Imagem-1-Comparativo-ilustrativo-das-diferencas-entre-front-end-e-back-end.jpg)
+![Exemplo de Arquitetura](./images/DR_Arquitetura-solucao.png)
 
 
 
