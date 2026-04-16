@@ -11,24 +11,11 @@
 ## 4.1 Arquitetura da Solução (Sprint 1 e 2)
 
 A arquitetura da aplicação Neuroplay pode ser iniciada com o usuário acessando a aplicação via navegador web. Na página de acesso, o usuário digita login e senha. Em seguida, a aplicação acessa o servidor enviando requisições, que faz a conexão com a API validando usuario, senha, perguntas e atividades no banco de dados no MySQL Workbench.
+Com a implementação do reconhecimento de voz nas atividades, o usuário vai acionar um botão para gravar o audio no front, o front vai acionar o servidor que vai aiconar a API. A API vai retornar a informação extraida da voz do usuario para e envia-la para o back-end, o back=end vai verificar se a resposta está correta e retornar para o usuário se está correto ou errado.
 
 Diagrama de Arquitetura:
 
 ![Exemplo de Arquitetura](./images/DR_Arquitetura-solucao.png)
-
-
-
- **Fonte:** [Guia Completo de Desenvolvimento de Software - UDS](https://uds.com.br/blog/desenvolvimento-de-software-guia-completo/) <br><br>
- 
- ### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
-🚨 O grupo deverá inserir aqui a imagem
-
-
----
-🔧**Ferramentas recomendadas:**
-- Draw.io
-- Lucidchart
-- Figma
 
 ---
 
