@@ -8,7 +8,7 @@
 
 ---
 
-## 4.1 Arquitetura da Solução (Sprint 1 e 2)
+## 4.1 Arquitetura da Solução 
 
 
 
@@ -18,7 +18,7 @@ Diagrama de Arquitetura:
 
 ---
 
-## 4.2 Tecnologias Utilizadas (Sprint 1)
+## 4.2 Tecnologias Utilizadas 
 
 As tecnologias selecionadas para o projeto visam atender à necessidade de uma implementação ágil e escalável, priorizando uma pilha moderna que garanta alta performance e segurança. 
 
@@ -39,7 +39,7 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 ---
 
-##  4.3 Wireframes ou Mockups (A partir da Sprint 2)
+##  4.3 Wireframes ou Mockups 
 
 Apresente os protótipos das telas (Wireframes/Mockups) apenas das funcionalidades que estão sendo implementadas na Sprint atual.
 
