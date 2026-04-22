@@ -132,19 +132,8 @@ O arquivo .sql ou .js deve ser salvo na pasta: src/bd
 ---
 ### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
 
+Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar as informações dos usuários assim como seu progresso, as atividdaes para que possam ser apresentadas na tela assim como os selos vinculados a cada usuário. Utilizando um Modelo Mysql com um modelo Relacional.
 
-> **Fundamentação:** Os modelos de dados físicos fornecem detalhes minuciosos que auxiliam administradores e desenvolvedores na implementação da lógica de negócios em um banco de dados real.
-> Eles incluem elementos não especificados no modelo lógico, como:
-> - Tipos de dados específicos da plataforma
-> - Restrições
-> - Índices
-> - Triggers (quando aplicável)
-> - Procedimentos armazenados (quando aplicável)
->
->Por representarem um banco real, devem respeitar:
-> - Convenções de nomenclatura
-> - Restrições da plataforma
-> - Uso adequado de palavras reservadas <br>
 
 #### 4.4.2.1 Diagrama Entidade Relacionamento
 
