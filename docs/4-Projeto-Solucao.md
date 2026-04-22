@@ -38,13 +38,6 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 ##  4.3 Wireframes ou Mockups 
 
-Apresente os protótipos das telas (Wireframes/Mockups) apenas das funcionalidades que estão sendo implementadas na Sprint atual.
-
-Cada Wireframe ou Mockups devem estar associados a pelo menos:
-
-- Um Requisito Funcional (RF-XX)
-- Uma História de Usuário
-
 
 ## 📌 Exemplo Ilustrativo – Tela de Cadastro (RF-01)
 
@@ -56,14 +49,12 @@ Representação simplificada do Wireframe:
 
 **Descrição:** A interface contempla todos os campos exigidos pelo RF-01 e permite persistência no banco após validação no backend.
 
----
-🔧 **Ferramentas sugeridas:**
-- Figma  
-- MarvelApp  
-- Balsamiq  
----
 
 ### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
+
+[Wireframes](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
+
+[Protótipo](https://www.figma.com/proto/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-4&p=f&t=h5kF79Np27xQQK8O-0&scaling=scale-down&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=1%3A4)
 
 🚨 O grupo deverá inserir aqui a imagem
 
@@ -79,48 +70,129 @@ Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar a
 
 ### 4.4.1 Script Físico (Entrega na Sprint 2 - MVP)
 
-Para a primeira fatia vertical (MVP), o Squad deverá entregar o **script de criação das tabelas ou coleções utilizadas**.
 
-#### 🔹 Para Banco Relacional (SQL)
+-- Criação do banco de Dados
+```
+create database neuro_play;
+```
 
-Incluir:
 
-- Comandos `CREATE TABLE`
-- Definição de chave primária (PK)
-- Definição de chaves estrangeiras (FK)
+-- Utilizando o Banco para as querys seguintes
+```
+use neuro_play;
+```
 
-**Exemplo:**
 
-```sql
-CREATE TABLE Usuario (
-    Id INT PRIMARY KEY,
-    Nome VARCHAR(100),
-    Email VARCHAR(150) UNIQUE,
-    Senha VARCHAR(200)
+-- Criação da tabela Profissional
+```
+CREATE TABLE Profissional(
+pro_id INT PRIMARY KEY NOT NULL auto_increment,
+pro_nome VARCHAR(100),
+pro_usuário VARCHAR(30) UNIQUE NOT NULL,
+pro_senha VARCHAR(30) NOT NULL,
+pro_email VARCHAR(30) UNIQUE,
+pro_tipo VARCHAR(30) CHECK ( pro_tipo in ('Terapeuta', 'Professor'))
 );
 ```
 
----
-
-### Para Banco NoSQL
-
-Incluir a estrutura dos documentos JSON (Schema).
-
-**Exemplo:**
-
-```json
-{
-  "nome": "João Silva",
-  "email": "joao@email.com",
-  "senha": "hash_da_senha"
-}
+-- Criação da tabela Criança
+```
+CREATE TABLE Crianca (
+cri_id INT PRIMARY KEY NOT NULL auto_increment,
+cri_nome VARCHAR(100),
+cri_senha VARCHAR(30) NOT NULL,
+cri_usuário VARCHAR(30) UNIQUE NOT NULL,
+cri_idade INT,
+cri_pro_id INT,
+cri_necessidade VARCHAR(30) CHECK(cri_necessidade in('Dislexia', 'TDAH', 'TEA', 'Outro')),
+foreign key (cri_pro_id) REFERENCES Profissional (pro_id)
+);
 ```
 
-### 📁 Obrigatório
+-- Criação da tabela Animal
+```
+CREATE TABLE Animal (
+an_id INT PRIMARY KEY NOT NULL auto_increment,
+an_descricao VARCHAR(255),
+an_nome VARCHAR(100),
+an_foto VARCHAR(255)
+);
+```
 
-O arquivo .sql ou .js deve ser salvo na pasta: src/bd
+-- Criação da tabela Selo
+```
+CREATE TABLE Selo (
+se_id INT PRIMARY KEY NOT NULL auto_increment,
+se_nome VARCHAR(100),
+se_foto VARCHAR(255)
+);
+```
 
- - É permitido colar um trecho do script no README apenas para visualização rápida.
+-- Criação da tabela Nivel
+```
+CREATE TABLE Nivel (
+ni_id INT PRIMARY KEY NOT NULL auto_increment,
+ni_nome VARCHAR(30),
+ni_descricao VARCHAR(30),
+ni_dificuldade INT,
+ni_id_an INT,
+ni_id_se INT,
+foreign key (ni_id_an) REFERENCES Animal (an_id),
+foreign key (ni_id_se) REFERENCES Selo (se_id)
+);
+```
+
+-- Criação Tabela Atividade
+```
+CREATE TABLE Atividade (
+at_id INT NOT NULL auto_increment,
+at_ni_id INT,
+at_pergunta VARCHAR(255),
+at_opcaoa VARCHAR(255),
+at_opcaob VARCHAR(255),
+at_opcaoc VARCHAR(255),
+at_opcaod VARCHAR(255),
+at_resposta VARCHAR(255),
+PRIMARY KEY (at_id, at_ni_id),
+foreign key (at_ni_id) REFERENCES Nivel (ni_id)
+);
+```
+
+-- Criação da Tabela Progresso
+```
+CREATE TABLE Progresso(
+pro_id INT PRIMARY KEY NOT NULL auto_increment,
+pro_cri_id INT,
+pro_ni_id INT,
+pro_data DATE,
+foreign key (pro_cri_id) REFERENCES Crianca (cri_id),
+foreign key (pro_ni_id) REFERENCES Nivel (ni_id),
+);
+```
+
+-- Criação da Tabela Progresso dos selo
+```
+CREATE TABLE Progresso_selo(
+prose_id INT PRIMARY KEY NOT NULL auto_increment,
+prose_pro_id INT,
+prose_se_id INT,
+prose_data DATE,
+foreign key (prose_pro_id) REFERENCES Progresso (pro_id),
+foreign key (prose_se_id) REFERENCES Selo (se_id)
+);
+```
+
+-- Criação da Tabela Progresso dos Animais
+```
+CREATE TABLE Progresso_animal(
+proan_id INT PRIMARY KEY NOT NULL auto_increment,
+proan_pro_id INT,
+proan_an_id INT,
+proan_data DATE,
+foreign key (proan_pro_id) REFERENCES Progresso (pro_id),
+foreign key (proan_an_id) REFERENCES Animal (an_id)
+);
+```
  
 ---
 ### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
@@ -132,24 +204,8 @@ O arquivo .sql ou .js deve ser salvo na pasta: src/bd
 
 #### 4.4.2.2 Esquema Relacional
 
-![Esquema Relacional](./images/Esquema.png)
+![Esquema Relacional](./images/Esquema.png.jpeg)
 
 #### 4.4.2.3 Diagrama de classe
 
 ![Diagrama de classe](./images/Classe.png)
-
-
----
-
-### 📌 Requisitos Obrigatórios
-
-- O diagrama deve representar fielmente o banco já implementado.
-- Deve refletir exatamente o que foi criado nas Sprints 2 e 3.
-- Não incluir tabelas que não existam no código.
-- Deve contemplar o controle de acesso de usuários, quando implementado.
-- Deve respeitar as convenções e restrições da plataforma utilizada.
-
----
-
-### 📎 Representação do Modelo Físico de Dados
-🚨 O grupo deverá inserir aqui a imagem do diagrama físico de dados.
