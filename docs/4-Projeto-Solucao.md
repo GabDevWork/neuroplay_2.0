@@ -1,11 +1,6 @@
 
 # 4. Projeto da Solução
 
-> ⚠️ **Aviso aos Squads (Software House)**
->
-> Esta seção **não deve ser preenchida integralmente antes da codificação**.
-> Trata-se de um **Documento Vivo**, que deverá ser atualizado **incrementalmente a cada Sprint**, refletindo fielmente o código real implementado.
-
 ---
 
 ## 4.1 Arquitetura da Solução 
@@ -78,9 +73,7 @@ Representação simplificada do Wireframe:
 
 ## 4.4 Modelagem de Dados (Sprint 2 e 3)
 
-O sistema exige persistência de dados.
-
-A documentação do banco seguirá a abordagem de **entrega contínua**, sendo expandida conforme evolução do projeto.
+Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar as informações dos usuários assim como seu progresso, as atividdaes para que possam ser apresentadas na tela assim como os selos vinculados a cada usuário. Utilizando um Modelo Mysql com um modelo Relacional.
 
 ---
 
@@ -132,8 +125,6 @@ O arquivo .sql ou .js deve ser salvo na pasta: src/bd
 ---
 ### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
 
-Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar as informações dos usuários assim como seu progresso, as atividdaes para que possam ser apresentadas na tela assim como os selos vinculados a cada usuário. Utilizando um Modelo Mysql com um modelo Relacional.
-
 
 #### 4.4.2.1 Diagrama Entidade Relacionamento
 
@@ -147,22 +138,6 @@ Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar a
 
 ![Diagrama de classe](./images/Classe.png)
 
-
-**Exemplo:**
-
-<img src="https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2021/11/09/BDB-1321-image005.png" width="85%">
-
-**FONTE:** <https://aws.amazon.com/pt/compare/the-difference-between-logical-and-physical-data-model/>
-
-<br>O grupo deverá gerar um diagrama físico do banco de dados (estrutura real das tabelas), evidenciando PKs, FKs e relacionamentos, conforme implementado no código.
-
-Este modelo deve exibir:
-- Tabelas ou coleções existentes
-- Atributos com seus respectivos tipos de dados
-- Chaves Primárias (PK)
-- Chaves Estrangeiras (FK)
-- Relacionamentos entre tabelas
-- Restrições implementadas (quando aplicável)
 
 ---
 
@@ -178,9 +153,3 @@ Este modelo deve exibir:
 
 ### 📎 Representação do Modelo Físico de Dados
 🚨 O grupo deverá inserir aqui a imagem do diagrama físico de dados.
-
----
-🔧**Ferramentas Sugeridas**
-- MySQL Workbench (engenharia reversa automática)
-- DbDesigner
-- Lucidchart
