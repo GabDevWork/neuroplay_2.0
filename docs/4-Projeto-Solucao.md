@@ -144,6 +144,18 @@ O arquivo .sql ou .js deve ser salvo na pasta: src/bd
 > - Restrições da plataforma
 > - Uso adequado de palavras reservadas <br>
 
+#### 4.4.2.1 Diagrama Entidade Relacionamento
+
+![Diagrama de Entidade Relacionamento](./images/DER_Neuro.png)
+
+#### 4.4.2.2 Esquema Relacional
+
+![Esquema Relacional](./images/Esquema.png)
+
+#### 4.4.2.3 Diagrama de classe
+
+![Diagrama de classe](./images/Classe.png)
+
 
 **Exemplo:**
 
