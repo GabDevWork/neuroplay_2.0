@@ -15,7 +15,7 @@
 Diagrama de Arquitetura:
 
 
-![Arquitetura](./images/Tecnologias.png)
+![Arquitetura](./images/Tecnologias.jpeg)
 
 
 ---
