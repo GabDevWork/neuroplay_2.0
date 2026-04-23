@@ -5,6 +5,9 @@
 
 ## 4.1 Arquitetura da Solução 
 
+A arquitetura da aplicação Neuroplay inicia-se quando o usuário acessa a aplicação por meio de uma URL, com o site hospedado na Vercel. Na página de acesso, o usuário insere seu login e senha. Em seguida, a aplicação envia requisições ao servidor, que realiza a comunicação com a API do Supabase, responsável por validar o usuário, a senha, as perguntas e as atividades armazenadas no banco de dados MySQL hospedado na própria plataforma.
+
+Nas atividades de fala, a aplicação se comunica com a API Web Speech, que converte a fala em texto (string), permitindo que o back-end realize a comparação e retorne o resultado ao front-end.
 
 
 Diagrama de Arquitetura:
@@ -52,13 +55,9 @@ Representação simplificada do Wireframe:
 
 ### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
 
-[Wireframes](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
+[Wireframes Antigo.](https://www.figma.com/design/6XlrwMVRBARnI8rGhep71O/NeuroPlay?node-id=1-2&p=f&t=2nquBSnr8zGU9smO-0)
 
-[Protótipo](https://www.figma.com/proto/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-4&p=f&t=h5kF79Np27xQQK8O-0&scaling=scale-down&content-scaling=fixed&page-id=1%3A2&starting-point-node-id=1%3A4)
-
-🚨 O grupo deverá inserir aqui a imagem
-
-
+[Wireframes Novo](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
 
 ---
 
