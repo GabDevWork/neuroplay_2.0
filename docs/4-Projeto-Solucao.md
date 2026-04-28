@@ -45,9 +45,13 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 [Wireframes Antigo.](https://www.figma.com/design/6XlrwMVRBARnI8rGhep71O/NeuroPlay?node-id=1-2&p=f&t=2nquBSnr8zGU9smO-0)
 
---- Wireframe novo - Figma
+--- Wireframe com as novas e antigas telas (completo) - Figma
 
 [Wireframes Novo](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
+
+--- Wireframe com apenas as telas novas - Figma
+
+[Wireframes Novo](https://www.figma.com/design/hURO2bQvm6gGA7eTXcewI9/NeuroPlay-2.0--Copy-?node-id=1-2&m=dev&t=fDCT7bUq7Wji2wO6-1)
 
 ---
 
