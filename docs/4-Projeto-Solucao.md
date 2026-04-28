@@ -207,4 +207,4 @@ foreign key (proan_an_id) REFERENCES Animal (an_id)
 
 #### 4.4.2.3 Diagrama de classe
 
-![Diagrama de classe](./images/Classe.png)
+![Diagrama de classe](./images/diagramaClasse.png)
