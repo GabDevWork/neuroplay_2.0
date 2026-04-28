@@ -41,21 +41,11 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 ##  4.3 Wireframes ou Mockups 
 
-
-## 📌 Exemplo Ilustrativo – Tela de Cadastro (RF-01)
-
-**História associada:** Como usuário, quero criar uma conta para acessar o sistema.
-
-Representação simplificada do Wireframe:
-
-<img src="images/TelaCadastro.png" width="80%">
-
-**Descrição:** A interface contempla todos os campos exigidos pelo RF-01 e permite persistência no banco após validação no backend.
-
-
-### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
+--- Wireframe antigo - Figma
 
 [Wireframes Antigo.](https://www.figma.com/design/6XlrwMVRBARnI8rGhep71O/NeuroPlay?node-id=1-2&p=f&t=2nquBSnr8zGU9smO-0)
+
+--- Wireframe novo - Figma
 
 [Wireframes Novo](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
 
@@ -90,7 +80,8 @@ pro_nome VARCHAR(100),
 pro_usuário VARCHAR(30) UNIQUE NOT NULL,
 pro_senha VARCHAR(30) NOT NULL,
 pro_email VARCHAR(30) UNIQUE,
-pro_tipo VARCHAR(30) CHECK ( pro_tipo in ('Terapeuta', 'Professor'))
+pro_tipo VARCHAR(30) CHECK ( pro_tipo in ('Terapeuta', 'Professor')),
+pro_face_id VARCHAR(100)
 );
 ```
 
@@ -104,6 +95,7 @@ cri_usuário VARCHAR(30) UNIQUE NOT NULL,
 cri_idade INT,
 cri_pro_id INT,
 cri_necessidade VARCHAR(30) CHECK(cri_necessidade in('Dislexia', 'TDAH', 'TEA', 'Outro')),
+cri_face_id VARCHAR(100),
 foreign key (cri_pro_id) REFERENCES Profissional (pro_id)
 );
 ```
