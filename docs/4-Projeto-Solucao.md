@@ -30,7 +30,7 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 | Dimensão | Tecnologia Escolhida |
 |----------|----------------------|
-| Banco de Dados SGBD | Ex: MySQL |
+| Banco de Dados SGBD | MySQL |
 | Back-end | Node.js + TypeScript |
 | Front-end | React + Next.js + TypeScript |
 | Hospedagem / Deploy | Vercel + Supabase |
