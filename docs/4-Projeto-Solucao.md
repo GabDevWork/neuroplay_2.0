@@ -51,13 +51,13 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 
 ---
 
-## 4.4 Modelagem de Dados (Sprint 2 e 3)
+## 4.4 Modelagem de Dados
 
 Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar as informações dos usuários assim como seu progresso, as atividdaes para que possam ser apresentadas na tela assim como os selos vinculados a cada usuário. Utilizando um Modelo Mysql com um modelo Relacional.
 
 ---
 
-### 4.4.1 Script Físico (Entrega na Sprint 2 - MVP)
+### 4.4.1 Script Físico
 
 
 -- Criação do banco de Dados
@@ -186,7 +186,7 @@ foreign key (proan_an_id) REFERENCES Animal (an_id)
 ```
  
 ---
-### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
+### 4.4.2 Representação do Modelo Físico de Dados
 
 
 #### 4.4.2.1 Diagrama Entidade Relacionamento
