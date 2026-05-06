@@ -82,7 +82,7 @@ Os papéis abaixo são apenas para organização do time.
 
 ##  Definição dos Papéis – Sprint 1
 
-- 👨‍💻 Tech Lead: Gbrielle
+- 👨‍💻 Tech Lead: Gabrielle
 - 🗄️ Arquiteto de Dados: Ludmilla
 - 🧪 Gerente de Qualidade: Ingrid
 - 📋 Facilitador Ágil: Henrique
@@ -131,25 +131,30 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 ---
 
-# 🟢 Sprint 1 – Setup
+# 🟢 Sprint 1 – Introdução - Definição da ideia
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|       Ingrid      |        | Preencher Visão do Produto, ODS e Backlog no README | 25/03 | 25/03 | ✔️ |
-|        Henrique     |        | Criar instância do Banco de Dados | 25/03 | 30/03 | ✔️ |
-|      Ludmilla       |        | Criar repositório e estruturar pastas | 12/03 | 18/03 | ✔️ |
-|         Gabrielle    |        | Criar tela Hello World conectada à API | 15/03 | 20/03 | ✔️ |
+|       Ingrid      |        | Introdução | 25/03 | 25/03 | ✔️ |
+|        Henrique     |        | Contextualização | 25/03 | 30/03 | ✔️ |
+|      Ludmilla       |        | Problema | 12/03 | 18/03 | ✔️ |
+|         Gabrielle    |        | Objetivo Geral | 15/03 | 20/03 | ✔️ |
+|         Sara    |        | Objetivo Especifico | 15/03 | 20/03 | ✔️ |
+|         Gabriel    |        | Justificativas | 15/03 | 20/03 | ✔️ |
+|         Ludmilla    |        | Participantes do Processo | 15/03 | 20/03 | ✔️ |
 
 ---
 
-# 🟡 Sprint 2 – MVP
+# 🟡 Sprint 2 – Projeto da Solução - Especificação dos requisitos
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|             |        | Gerar Script do Banco de Dados | 21/03 | 24/03 | ❌ |
-|             |        | Desenvolver Fatia 1 (BD + API + Tela) | 22/03 | 30/03 | ❌ |
-|             |        | Documentar Requisitos do MVP | 25/03 | 02/04 | ❌ |
-|             |        | Revisão técnica e Merge | 02/04 | 05/04 | ❌ |
+|   Gabrielle          |        | Requisitos Funcionais | 08/04 | 08/04 | ✔️ |
+|    Ingrid         |        | Histórias dos Usuários | 08/04 | 08/04 | ✔️ |
+|      Gabrielle       |        | Requisitos Não Funcionais | 08/04 | 08/04 | ✔️ |
+|      Gabrielle       |        | Restrições do Projeto | 08/04 | 08/04 | ✔️ |
+|      Ludmilla       |        | Regras de Negócio | 08/04 | 08/04 | 📝 |
+
 
 ---
 
@@ -157,20 +162,42 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|             |        | Implementar Regra de Negócio Y | 06/04 | 15/04 | ❌ |
-|             |        | Implementar Cálculo/Processo Z | 06/04 | 15/04 | ❌ |
-|             |        | Atualizar DER via Engenharia Reversa | 16/04 | 20/04 | ❌ |
-|             |        | Atualizar Diagrama de Classes | 16/04 | 23/04 | ❌ |
+|    Ludmilla     |        | Arquitetura da Solução     | 08/04 | 21/04 | 📝 |
+|      Gabriel       |        | Protótipo | 08/04  | 21/04 | 📝 |
+|        Sara     |        | Diagrama de Classes | 08/04  | 21/04 | 📝 |
+|      Ingrid       |        |Banco de Dados | 08/04  | 21/04 | 📝 |
+|       Ingrid      |        | DER | 08/04  | 21/04 | 📝 |
+|       Ludmilla      |        | Esquema Relacional | 08/04  |21/04 | 📝 |
+|      Henrique       |        | Modelo Físico do BD | 08/04  | 21/04 | 📝|
 
 ---
 
-# 🔴 Sprint 4 – Finalização
+# 🔴 Sprint 4 – Interface
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|             |        | Correção de bugs | 22/05 | 05/06 | ❌ |
-|             |        | Finalizar relatórios e dashboards | 01/06 | 15/06 | ❌ |
-|             |        | Preencher Relatório APC | 10/06 | 20/06 | ❌ |
-|             |        | Testes finais e consolidar README | 15/06 | 25/06 | ❌ |
+|      Gabrielle       |        | Tecnologias Utilizadas | 08/04 | 06/05  | 📝 |
+|             |        | Acompanhamento das interfaces do sistema | 21/04 | 06/05 | ❌ |
+|             |        | Registro Visual das Telas | 21/04 | 06/05 | ❌ |
+|             |        | Teste da interface | 21/04 | 06/05 | ❌ |
+
+# 🟣 Sprint 5 – Implementação
+
+| Responsável | Papel | Tarefa | Início | Prazo | Status |
+|-------------|--------|--------|--------|--------|--------|
+|      Gabrielle       |        | Tecnologias Utilizadas | 22/05 | 05/06 | ❌ |
+|             |        | Acompanhamento das interfaces do sistema | 01/06 | 15/06 | ❌ |
+|             |        | Registro Visual das Telas | 10/06 | 20/06 | ❌ |
+|             |        | Teste da interface | 15/06 | 25/06 | ❌ |
+
+
+# 🟠 Sprint 6 – Finalização
+
+| Responsável | Papel | Tarefa | Início | Prazo | Status |
+|-------------|--------|--------|--------|--------|--------|
+|      Gabrielle       |        | Tecnologias Utilizadas | 22/05 | 05/06 | ❌ |
+|             |        | Acompanhamento das interfaces do sistema | 01/06 | 15/06 | ❌ |
+|             |        | Registro Visual das Telas | 10/06 | 20/06 | ❌ |
+|             |        | Teste da interface | 15/06 | 25/06 | ❌ |
 
 ---

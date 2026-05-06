@@ -1,198 +1,206 @@
 
 # 4. Projeto da Solução
 
-> ⚠️ **Aviso aos Squads (Software House)**
->
-> Esta seção **não deve ser preenchida integralmente antes da codificação**.
-> Trata-se de um **Documento Vivo**, que deverá ser atualizado **incrementalmente a cada Sprint**, refletindo fielmente o código real implementado.
+---
+
+## 4.1 Arquitetura da Solução 
+
+A arquitetura da aplicação Neuroplay inicia-se quando o usuário acessa a aplicação por meio de uma URL, com o site hospedado na Vercel. Na página de acesso, o usuário insere seu login e senha. Em seguida, a aplicação envia requisições ao servidor, que realiza a comunicação com a API do Supabase, responsável por validar o usuário, a senha, as perguntas e as atividades armazenadas no banco de dados MySQL hospedado na própria plataforma.
+
+Nas atividades de fala, a aplicação se comunica com a API Web Speech, que converte a fala em texto (string), permitindo que o back-end realize a comparação e retorne o resultado ao front-end.
+
+
+Diagrama de Arquitetura:
+
+
+![Arquitetura](./images/Tecnologias.jpeg)
+
 
 ---
 
-## 4.1 Arquitetura da Solução (Sprint 1 e 2)
+## 4.2 Tecnologias Utilizadas 
 
-Apresente um **diagrama macro** demonstrando como os componentes do sistema se comunicam.
+As tecnologias selecionadas para o projeto visam atender à necessidade de uma implementação ágil e escalável, priorizando uma pilha moderna que garanta alta performance e segurança. 
 
-A arquitetura deve refletir o modelo de **fatias verticais**, evidenciando o fluxo:
+Para a persistência de dados, utiliza-se o MySQL gerenciado via Supabase, um sistema de gerenciamento de banco de dados relacional que oferece confiabilidade e escalabilidade imediata por meio de uma infraestrutura de Backend-as-a-Service. 
 
-**Front-end → API (Back-end) → Banco de Dados**
+No desenvolvimento do back-end, emprega-se o Node.js em conjunto com o TypeScript, o que permite a construção de uma API robusta e tipada, garantindo a detecção precoce de erros e facilitando a manutenção de fluxos assíncronos complexos. A interface do usuário é construída com React e Next.js, aproveitando recursos avançados como renderização do lado do servidor e otimização de performance para criar uma experiência fluida e responsiva, também sob a segurança do TypeScript. A interatividade é potencializada pela integração com a Web Speech API, que fornece recursos nativos de reconhecimento e síntese de voz diretamente no navegador.
 
-Semelhante à imagem abaixo:
-
-![Exemplo de Arquitetura](https://uds.com.br/blog/wp-content/uploads/2024/09/Imagem-1-Comparativo-ilustrativo-das-diferencas-entre-front-end-e-back-end.jpg)
-
-
-
- **Fonte:** [Guia Completo de Desenvolvimento de Software - UDS](https://uds.com.br/blog/desenvolvimento-de-software-guia-completo/) <br><br>
- 
- ### 📎 Inserir o Diagrama de Arquitetura do Projeto do Grupo
-🚨 O grupo deverá inserir aqui a imagem
-
-
----
-🔧**Ferramentas recomendadas:**
-- Draw.io
-- Lucidchart
-- Figma
-
----
-
-## 4.2 Tecnologias Utilizadas (Sprint 1)
-
-Descreva as tecnologias, linguagens, frameworks, bibliotecas e serviços escolhidos pelo Squad.
+Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantindo um ciclo de entrega contínua onde cada atualização é publicada automaticamente em um ambiente de alta disponibilidade. Por fim, a gestão do código e do fluxo de trabalho é centralizada no GitHub, utilizando o Git para versionamento e o GitHub Projects com metodologia Kanban para o monitoramento de tarefas e organização das entregas de forma integrada e transparente.
 
 | Dimensão | Tecnologia Escolhida |
 |----------|----------------------|
-| Banco de Dados (SGBD) | Ex: SQL Server, PostgreSQL ou MongoDB |
-| Back-end (API) | Ex: C# (.NET Core) |
-| Front-end / Mobile | Ex: HTML + CSS + JavaScript, React ou Flutter |
-| Hospedagem / Deploy | Ex: Azure, AWS, Render ou Railway |
+| Banco de Dados SGBD | MySQL |
+| Back-end | Node.js + TypeScript |
+| Front-end | React + Next.js + TypeScript |
+| Hospedagem / Deploy | Vercel + Supabase |
 | Gestão e Versionamento | GitHub e GitHub Projects (Kanban) |
-
- ⚠️ **Observação:**
- - GitHub Pages não executa back-end.
- - Utilize apenas tecnologias realmente implementadas.
+| Api Externa | Web Speech API |
 
 ---
 
-##  4.3 Wireframes ou Mockups (A partir da Sprint 2)
+##  4.3 Wireframes ou Mockups 
 
-Apresente os protótipos das telas (Wireframes/Mockups) apenas das funcionalidades que estão sendo implementadas na Sprint atual.
+--- Wireframe antigo - Figma
 
-Cada Wireframe ou Mockups devem estar associados a pelo menos:
+[Wireframes Antigo.](https://www.figma.com/design/6XlrwMVRBARnI8rGhep71O/NeuroPlay?node-id=1-2&p=f&t=2nquBSnr8zGU9smO-0)
 
-- Um Requisito Funcional (RF-XX)
-- Uma História de Usuário
+--- Wireframe com as novas e antigas telas (completo) - Figma
 
+[Wireframes Novo](https://www.figma.com/design/QzfnopfuNH6H80ZxsNWpPS/NeuroPlay-2.0?node-id=1-2&p=f&t=ZB39usBeCHm60Fvj-0)
 
-## 📌 Exemplo Ilustrativo – Tela de Cadastro (RF-01)
+--- Wireframe com apenas as telas novas - Figma
 
-**História associada:** Como usuário, quero criar uma conta para acessar o sistema.
-
-Representação simplificada do Wireframe:
-
-<img src="images/TelaCadastro.png" width="80%">
-
-**Descrição:** A interface contempla todos os campos exigidos pelo RF-01 e permite persistência no banco após validação no backend.
-
----
-🔧 **Ferramentas sugeridas:**
-- Figma  
-- MarvelApp  
-- Balsamiq  
----
-
-### 📎 Inserir AQUI Wireframes/ Mockups do Projeto de Software
-
-🚨 O grupo deverá inserir aqui a imagem
-
-
+[Wireframes Novo](https://www.figma.com/design/hURO2bQvm6gGA7eTXcewI9/NeuroPlay-2.0--Copy-?node-id=1-2&m=dev&t=fDCT7bUq7Wji2wO6-1)
 
 ---
 
-## 4.4 Modelagem de Dados (Sprint 2 e 3)
+## 4.4 Modelagem de Dados
 
-O sistema exige persistência de dados.
-
-A documentação do banco seguirá a abordagem de **entrega contínua**, sendo expandida conforme evolução do projeto.
+Deseja-se criar um banco de dados para a aplicação inovadora, para armazenar as informações dos usuários assim como seu progresso, as atividdaes para que possam ser apresentadas na tela assim como os selos vinculados a cada usuário. Utilizando um Modelo Mysql com um modelo Relacional.
 
 ---
 
-### 4.4.1 Script Físico (Entrega na Sprint 2 - MVP)
+### 4.4.1 Script Físico
 
-Para a primeira fatia vertical (MVP), o Squad deverá entregar o **script de criação das tabelas ou coleções utilizadas**.
 
-#### 🔹 Para Banco Relacional (SQL)
+-- Criação do banco de Dados
+```
+create database neuro_play;
+```
 
-Incluir:
 
-- Comandos `CREATE TABLE`
-- Definição de chave primária (PK)
-- Definição de chaves estrangeiras (FK)
+-- Utilizando o Banco para as querys seguintes
+```
+use neuro_play;
+```
 
-**Exemplo:**
 
-```sql
-CREATE TABLE Usuario (
-    Id INT PRIMARY KEY,
-    Nome VARCHAR(100),
-    Email VARCHAR(150) UNIQUE,
-    Senha VARCHAR(200)
+-- Criação da tabela Profissional
+```
+CREATE TABLE Profissional(
+pro_id INT PRIMARY KEY NOT NULL auto_increment,
+pro_nome VARCHAR(100),
+pro_usuário VARCHAR(30) UNIQUE NOT NULL,
+pro_senha VARCHAR(30) NOT NULL,
+pro_email VARCHAR(30) UNIQUE,
+pro_tipo VARCHAR(30) CHECK ( pro_tipo in ('Terapeuta', 'Professor')),
+pro_face_id VARCHAR(100)
 );
 ```
 
----
-
-### Para Banco NoSQL
-
-Incluir a estrutura dos documentos JSON (Schema).
-
-**Exemplo:**
-
-```json
-{
-  "nome": "João Silva",
-  "email": "joao@email.com",
-  "senha": "hash_da_senha"
-}
+-- Criação da tabela Criança
+```
+CREATE TABLE Crianca (
+cri_id INT PRIMARY KEY NOT NULL auto_increment,
+cri_nome VARCHAR(100),
+cri_senha VARCHAR(30) NOT NULL,
+cri_usuário VARCHAR(30) UNIQUE NOT NULL,
+cri_idade INT,
+cri_pro_id INT,
+cri_necessidade VARCHAR(30) CHECK(cri_necessidade in('Dislexia', 'TDAH', 'TEA', 'Outro')),
+cri_face_id VARCHAR(100),
+foreign key (cri_pro_id) REFERENCES Profissional (pro_id)
+);
 ```
 
-### 📁 Obrigatório
+-- Criação da tabela Animal
+```
+CREATE TABLE Animal (
+an_id INT PRIMARY KEY NOT NULL auto_increment,
+an_descricao VARCHAR(255),
+an_nome VARCHAR(100),
+an_foto VARCHAR(255)
+);
+```
 
-O arquivo .sql ou .js deve ser salvo na pasta: src/bd
+-- Criação da tabela Selo
+```
+CREATE TABLE Selo (
+se_id INT PRIMARY KEY NOT NULL auto_increment,
+se_nome VARCHAR(100),
+se_foto VARCHAR(255)
+);
+```
 
- - É permitido colar um trecho do script no README apenas para visualização rápida.
+-- Criação da tabela Nivel
+```
+CREATE TABLE Nivel (
+ni_id INT PRIMARY KEY NOT NULL auto_increment,
+ni_nome VARCHAR(30),
+ni_descricao VARCHAR(30),
+ni_dificuldade INT,
+ni_id_an INT,
+ni_id_se INT,
+foreign key (ni_id_an) REFERENCES Animal (an_id),
+foreign key (ni_id_se) REFERENCES Selo (se_id)
+);
+```
+
+-- Criação Tabela Atividade
+```
+CREATE TABLE Atividade (
+at_id INT NOT NULL auto_increment,
+at_ni_id INT,
+at_pergunta VARCHAR(255),
+at_opcaoa VARCHAR(255),
+at_opcaob VARCHAR(255),
+at_opcaoc VARCHAR(255),
+at_opcaod VARCHAR(255),
+at_resposta VARCHAR(255),
+PRIMARY KEY (at_id, at_ni_id),
+foreign key (at_ni_id) REFERENCES Nivel (ni_id)
+);
+```
+
+-- Criação da Tabela Progresso
+```
+CREATE TABLE Progresso(
+pro_id INT PRIMARY KEY NOT NULL auto_increment,
+pro_cri_id INT,
+pro_ni_id INT,
+pro_data DATE,
+foreign key (pro_cri_id) REFERENCES Crianca (cri_id),
+foreign key (pro_ni_id) REFERENCES Nivel (ni_id),
+);
+```
+
+-- Criação da Tabela Progresso dos selo
+```
+CREATE TABLE Progresso_selo(
+prose_id INT PRIMARY KEY NOT NULL auto_increment,
+prose_pro_id INT,
+prose_se_id INT,
+prose_data DATE,
+foreign key (prose_pro_id) REFERENCES Progresso (pro_id),
+foreign key (prose_se_id) REFERENCES Selo (se_id)
+);
+```
+
+-- Criação da Tabela Progresso dos Animais
+```
+CREATE TABLE Progresso_animal(
+proan_id INT PRIMARY KEY NOT NULL auto_increment,
+proan_pro_id INT,
+proan_an_id INT,
+proan_data DATE,
+foreign key (proan_pro_id) REFERENCES Progresso (pro_id),
+foreign key (proan_an_id) REFERENCES Animal (an_id)
+);
+```
  
 ---
-### 4.4.2 Representação do Modelo Físico de Dados (Entrega na Sprint 3 - Core)
+### 4.4.2 Representação do Modelo Físico de Dados
 
 
-> **Fundamentação:** Os modelos de dados físicos fornecem detalhes minuciosos que auxiliam administradores e desenvolvedores na implementação da lógica de negócios em um banco de dados real.
-> Eles incluem elementos não especificados no modelo lógico, como:
-> - Tipos de dados específicos da plataforma
-> - Restrições
-> - Índices
-> - Triggers (quando aplicável)
-> - Procedimentos armazenados (quando aplicável)
->
->Por representarem um banco real, devem respeitar:
-> - Convenções de nomenclatura
-> - Restrições da plataforma
-> - Uso adequado de palavras reservadas <br>
+#### 4.4.2.1 Diagrama Entidade Relacionamento
 
+![Diagrama de Entidade Relacionamento](./images/DER_Neuro.png)
 
-**Exemplo:**
+#### 4.4.2.2 Esquema Relacional
 
-<img src="https://d2908q01vomqb2.cloudfront.net/b6692ea5df920cad691c20319a6fffd7a4a766b8/2021/11/09/BDB-1321-image005.png" width="85%">
+![Esquema Relacional](./images/Esquema.png.jpeg)
 
-**FONTE:** <https://aws.amazon.com/pt/compare/the-difference-between-logical-and-physical-data-model/>
+#### 4.4.2.3 Diagrama de classe
 
-<br>O grupo deverá gerar um diagrama físico do banco de dados (estrutura real das tabelas), evidenciando PKs, FKs e relacionamentos, conforme implementado no código.
-
-Este modelo deve exibir:
-- Tabelas ou coleções existentes
-- Atributos com seus respectivos tipos de dados
-- Chaves Primárias (PK)
-- Chaves Estrangeiras (FK)
-- Relacionamentos entre tabelas
-- Restrições implementadas (quando aplicável)
-
----
-
-### 📌 Requisitos Obrigatórios
-
-- O diagrama deve representar fielmente o banco já implementado.
-- Deve refletir exatamente o que foi criado nas Sprints 2 e 3.
-- Não incluir tabelas que não existam no código.
-- Deve contemplar o controle de acesso de usuários, quando implementado.
-- Deve respeitar as convenções e restrições da plataforma utilizada.
-
----
-
-### 📎 Representação do Modelo Físico de Dados
-🚨 O grupo deverá inserir aqui a imagem do diagrama físico de dados.
-
----
-🔧**Ferramentas Sugeridas**
-- MySQL Workbench (engenharia reversa automática)
-- DbDesigner
-- Lucidchart
+![Diagrama de classe](./images/diagramaClasse.png)
