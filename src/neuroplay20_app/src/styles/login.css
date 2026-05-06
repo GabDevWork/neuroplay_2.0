@@ -184,3 +184,55 @@
     text-decoration: underline;
     cursor: pointer;
 }
+
+/* Face ID*/
+.faceLoginBox {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.faceModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.faceModal {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.faceVideo {
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.faceButtons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cancelButton {
+    background: gray;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.loginButton {
+    background: #2d5bff;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}

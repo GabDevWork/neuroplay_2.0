@@ -123,6 +123,7 @@ CREATE TABLE `professional` (
   `prof_user` varchar(30) COLLATE utf8mb4_bin NOT NULL,
   `prof_password` varchar(30) COLLATE utf8mb4_bin NOT NULL,
   `prof_profileImage` varchar(255) COLLATE utf8mb4_bin DEFAULT NULL,
+  `prof_faceId` LONGTEXT COLLATE utf8mb4_bin DEFAULT NULL,
   PRIMARY KEY (`prof_id`),
   UNIQUE KEY `prof_user` (`prof_user`),
   CONSTRAINT `professional_chk_1` CHECK ((`prof_desc` in (_utf8mb4'Terapeuta',_utf8mb4'Professor')))
@@ -273,6 +274,7 @@ CREATE TABLE `student` (
   `stu_password` varchar(30) COLLATE utf8mb4_bin DEFAULT NULL,
   `stu_prof_id` int DEFAULT NULL,
   `stu_profileImage` varchar(255) COLLATE utf8mb4_bin DEFAULT NULL,
+  `stu_faceId` LONGTEXT COLLATE utf8mb4_bin DEFAULT NULL,
   PRIMARY KEY (`stu_id`),
   UNIQUE KEY `stu_user` (`stu_user`),
   KEY `stu_prof_id` (`stu_prof_id`),
