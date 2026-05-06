@@ -88,6 +88,12 @@
     width: 50px;
 }
 
+.introDescMicrofone{
+    cursor: pointer;
+    height: 50px;
+    width: 50px;
+}
+
 .introDescAudio:hover{
     height: 52px;
     width: 52px;
