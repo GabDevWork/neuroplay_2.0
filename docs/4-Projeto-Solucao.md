@@ -36,6 +36,7 @@ Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantind
 | Hospedagem / Deploy | Vercel + Supabase |
 | Gestão e Versionamento | GitHub e GitHub Projects (Kanban) |
 | Api Externa | Web Speech API |
+| Api Externa | Face-api.js |
 
 ---
 
