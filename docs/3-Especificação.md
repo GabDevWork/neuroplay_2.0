@@ -19,8 +19,8 @@
 |RF-010| Disponibilizar relatórios dos alunos no perfil do profissional |    ALTA   |
 |RF-011| Poder atualizar foto e outras informações do perfil |    MÉDIA   |
 |RF-012| Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA   |
-|RF-013 | Funcional | Permitir autenticação do usuário por Face ID|    ALTA    | 
-|RF-014 | Funcional | Permitir a conversão em texto do áudio emitido pelo aluno nas atividades de voz|    ALTA    | 
+|RF-013 | Permitir autenticação do usuário por Face ID|    ALTA    | 
+|RF-014 | Permitir a conversão em texto do áudio emitido pelo aluno nas atividades de voz|    ALTA    | 
 
 # 3.2 Requisitos Não Funcionais
 ---
