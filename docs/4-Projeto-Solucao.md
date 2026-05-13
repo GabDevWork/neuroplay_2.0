@@ -13,7 +13,7 @@ Nas atividades de fala, a aplicação se comunica com a Web Speech API, que conv
 Diagrama de Arquitetura:
 
 
-<img width="1530" height="1020" alt="Arquitetura_Neuroplay_2 0 (2)" src="https://github.com/user-attachments/assets/f2aba705-a4c2-4a46-bd52-75f2d25c69cd" />
+<img width="1561" height="1000" alt="Arquitetura_Neuroplay2 0" src="https://github.com/user-attachments/assets/83091151-c732-4806-857b-1b5beb661371" />
 
 
 ---
