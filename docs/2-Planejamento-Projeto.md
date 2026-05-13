@@ -153,7 +153,7 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 |    Ingrid         |        | Histórias dos Usuários | 08/04 | 08/04 | ✔️ |
 |      Gabrielle       |        | Requisitos Não Funcionais | 08/04 | 08/04 | ✔️ |
 |      Gabrielle       |        | Restrições do Projeto | 08/04 | 08/04 | ✔️ |
-|      Ludmilla       |        | Regras de Negócio | 08/04 | 08/04 | 📝 |
+|      Ludmilla       |        | Regras de Negócio | 08/04 | 08/04 | ✔️ |
 
 
 ---
@@ -162,13 +162,13 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|    Ludmilla     |        | Arquitetura da Solução     | 08/04 | 21/04 | 📝 |
-|      Gabriel       |        | Protótipo | 08/04  | 21/04 | 📝 |
-|        Sara     |        | Diagrama de Classes | 08/04  | 21/04 | 📝 |
-|      Ingrid       |        |Banco de Dados | 08/04  | 21/04 | 📝 |
+|    Ludmilla     |        | Arquitetura da Solução     | 08/04 | 21/04 | ✔️ |
+|      Gabriel       |        | Protótipo | 08/04  | 21/04 | ✔️ |
+|        Sara     |        | Diagrama de Classes | 08/04  | 21/04 | ✔️ |
+|      Ingrid       |        |Banco de Dados | 08/04  | 21/04 | ✔️ |
 |       Ingrid      |        | DER | 08/04  | 21/04 | 📝 |
-|       Ludmilla      |        | Esquema Relacional | 08/04  |21/04 | 📝 |
-|      Henrique       |        | Modelo Físico do BD | 08/04  | 21/04 | 📝|
+|       Ludmilla      |        | Esquema Relacional | 08/04  |21/04 | ✔️ |
+|      Henrique       |        | Modelo Físico do BD | 08/04  | 21/04 | ✔️|
 
 ---
 
@@ -176,7 +176,7 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|      Gabrielle       |        | Tecnologias Utilizadas | 08/04 | 06/05  | 📝 |
+|      Gabrielle       |        | Tecnologias Utilizadas | 08/04 | 06/05  | ✔️ |
 |             |        | Acompanhamento das interfaces do sistema | 21/04 | 06/05 | ❌ |
 |             |        | Registro Visual das Telas | 21/04 | 06/05 | ❌ |
 |             |        | Teste da interface | 21/04 | 06/05 | ❌ |
@@ -185,7 +185,7 @@ O projeto deve utilizar a aba **Projects** do GitHub.
 
 | Responsável | Papel | Tarefa | Início | Prazo | Status |
 |-------------|--------|--------|--------|--------|--------|
-|      Gabrielle       |        | Tecnologias Utilizadas | 22/05 | 05/06 | ❌ |
+|      Gabrielle       |        | Tecnologias Utilizadas | 22/05 | 05/06 | ✔️ |
 |             |        | Acompanhamento das interfaces do sistema | 01/06 | 15/06 | ❌ |
 |             |        | Registro Visual das Telas | 10/06 | 20/06 | ❌ |
 |             |        | Teste da interface | 15/06 | 25/06 | ❌ |
