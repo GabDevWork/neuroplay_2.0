@@ -302,16 +302,24 @@ export default function ProfileProf() {
         }
     }
 
+    function aceptTermos(){
+        setshowAlerts(true);
+        dataAlerts = {
+            alertType: 5,
+            alertText: "Ao prosseguir, declaro que li e concordo com os Termos de Uso e a Política de Privacidade, autorizando a coleta, armazenamento e tratamento dos meus dados biométricos faciais para fins de autenticação e identificação no sistema, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).",
+            alertButtons: ["Concordo com os termos", 'Não concordo'],
+            alertsCommans: [() => { setshowAlerts(false), showCompFaceId() }, () => setshowAlerts(false)]
+        }
+    }
+
+    function showCompFaceId(){
+        setshowFaceId(true);
+    }
+
     return (
         <div className="bodyProfileProf">
             {showAlerts && <Alerts dataAlert={dataAlerts} />}
-            {showFaceId && (
-                <FaceId 
-                    profId={profId} 
-                    comandFaceId={() => {setshowFaceId(false)}} 
-                    onSuccess={handleFaceIdSuccess} 
-                />
-            )}
+            {showFaceId && ( <FaceId userType="professional" id={profId} comandFaceId={() => {setshowFaceId(false)}} onSuccess={handleFaceIdSuccess}/>)}
             <div>
                 <MenuTop perfilProf={true} perfilStud={false} />
             </div>
@@ -380,14 +388,14 @@ export default function ProfileProf() {
                                     {faceIdProfessional === true ? (
                                         <h1>Ativado</h1>
                                     ) : (
-                                        <button onClick={() => setshowFaceId(true)} className="profileProfButton">Habilitar Face ID</button>  
+                                        <h1>Desativado</h1>
                                     )}
                                 </div>
                             )}
                         </div>
                     </div>
-                    {editInfo != false ? <button onClick={() => resetFaceId()} className="profileProfButton">Remover Face ID</button> : ''}
-
+                    {editInfo != false && faceIdProfessional === true ? <button onClick={() => resetFaceId()} className="profileProfButton">Remover Face ID</button> :  ""}
+                    {editInfo != false && faceIdProfessional === false ? <button onClick={() => aceptTermos()} className="profileProfButton">Habilitar Face ID</button> : ""}
                     <div className="profileProfButtonBox">
                         {editInfo == false ?
                             <button onClick={() => setEditInfo(true)} className="profileProfButton">Editar informações</button> :

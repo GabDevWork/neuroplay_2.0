@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { TypeDataAlerts } from "../../../components/type";
 import Alerts from "../../../components/alerts/alerts";
+import FaceId from "../../../components/registerFaceId/faceId"; // <-- Importado o componente
 import path from "path";
 
 let dataAlerts: TypeDataAlerts = {
@@ -12,11 +13,11 @@ let dataAlerts: TypeDataAlerts = {
   alertsCommans: [],
 };
 
-export default function ProfileProf() {
+export default function ProfileStudent() { 
   const [showAlerts, setshowAlerts] = useState(false);
+  const [showFaceId, setshowFaceId] = useState(false); 
   const [messagePassword, setMessagePassword] = useState("");
   const inputAddImg = useRef<HTMLInputElement>(null);
-
   const [profileImage, setProfileImage] = useState("");
   const [editInfo, setEditInfo] = useState(false);
   const [stuId, setStuId] = useState(0);
@@ -26,7 +27,7 @@ export default function ProfileProf() {
   const [hidePassword, setHidePassword] = useState(true);
   const [fileImgProfile, setFileImgProfile] = useState<any>(null);
   const [nameImgProfile, setNameImgProfile] = useState("");
-
+  const [faceIdStudent, setFaceIdStudent] = useState(false);
   const [editNameStudent, setEditNameStudent] = useState("");
   const [editUserStudent, setEditUserStudent] = useState("");
   const [editPasswordStudent, setEditPasswordStudent] = useState("");
@@ -52,6 +53,7 @@ export default function ProfileProf() {
         setPasswordStudent(data.stu_password);
         setEditPasswordStudent(data.stu_password);
         setProfileImage(data.stu_profileImage);
+        setFaceIdStudent(data.stu_faceId != null && data.stu_faceId !== "" ? true : false);
       } else {
         setshowAlerts(true);
         dataAlerts = {
@@ -206,19 +208,74 @@ export default function ProfileProf() {
   ? "/images/account_circle.svg"
   : `/uploads/${profileImage}`;
 
+  function handleFaceIdSuccess() {
+    setshowFaceId(false);
+    getDataStudent(`${stuId}`);
+  }
+
+  async function resetFaceId() {
+    try {
+      const endpoint = `/api/apiProfileStudent?idStudent=${stuId}&action=deleteFaceId`;
+      const response = await fetch(endpoint, { method: "PATCH", cache: "reload" });
+      if (response.status === 200) {
+        setshowAlerts(true);
+        dataAlerts = {
+          alertType: 3,
+          alertText: "Face Id removido com sucesso!",
+          alertButtons: ["Ok"],
+          alertsCommans: [() => { setshowAlerts(false); setEditInfo(false); }]
+        };
+        getDataStudent(`${stuId}`);
+      } else {
+        setshowAlerts(true);
+        dataAlerts = {
+          alertType: 5,
+          alertText: "Erro ao remover Face Id, tente novamente mais tarde",
+          alertButtons: ["Ok"],
+          alertsCommans: [() => { setshowAlerts(false); setEditInfo(false); }]
+        };
+      }
+    } catch (error) {
+      console.error("Error parsing response:", error);
+      setshowAlerts(true);
+      dataAlerts = {
+        alertType: 5,
+        alertText: "Erro ao remover Face Id, tente novamente mais tarde",
+        alertButtons: ["Ok"],
+        alertsCommans: [() => { setshowAlerts(false); setEditInfo(false); }]
+      };
+    }
+  }
+
+  function aceptTermos(){
+    setshowAlerts(true);
+    dataAlerts = {
+      alertType: 5,
+      alertText: "Ao prosseguir, declaro que li e concordo com os Termos de Uso e a Política de Privacidade, autorizando a coleta, armazenamento e tratamento dos meus dados biométricos faciais para fins de autenticação e identificação no sistema, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).",
+      alertButtons: ["Concordo com os termos", 'Não concordo'],
+      alertsCommans: [() => { setshowAlerts(false), showCompFaceId() }, () => setshowAlerts(false)]
+    }
+  }
+
+  function showCompFaceId(){
+    setshowFaceId(true);
+  }
+
   return (
     <div className="bodyProfileProf">
       {showAlerts && <Alerts dataAlert={dataAlerts} />}
+      {showFaceId && (<FaceId userType="student" id={stuId} comandFaceId={() => {setshowFaceId(false)}} onSuccess={handleFaceIdSuccess}/>)}
+
       <div>
         <MenuTop perfilProf={false} perfilStud={true} />
       </div>
       <div className="profileProfArea">
         <div className="profileProfBox">
           <div className="profileProfImg">
-              {editInfo === false ? 
-                (<div className="professionalImgBox"><Image className="professionalImg" alt="" height={100} width={100} src={imageSource}/></div>) : 
-                (<input ref={inputAddImg} type="file" className="inputAddImage" accept=".svg, .png, .jpeg" onChange={(evt) => addImgIcon(evt)}/>)
-              }
+            {editInfo === false ? 
+              (<div className="professionalImgBox"><Image className="professionalImg" alt="" height={100} width={100} src={imageSource}/></div>) : 
+              (<input ref={inputAddImg} type="file" className="inputAddImage" accept=".svg, .png, .jpeg" onChange={(evt) => addImgIcon(evt)}/>)
+            }
           </div>
           <div className="profileProfContent">
             <div className="profileProfDesc">
@@ -232,12 +289,7 @@ export default function ProfileProf() {
               {editInfo === false ? (
                 <h1>{userStudent}</h1>
               ) : (
-                <input
-                  className="profileProfessionalInput"
-                  placeholder={userStudent}
-                  value={editUserStudent}
-                  onChange={(evt) => setEditUserStudent(evt.target.value)}
-                />
+                <input className="profileProfessionalInput" placeholder={userStudent} value={editUserStudent} onChange={(evt) => setEditUserStudent(evt.target.value)} />
               )}
             </div>
           </div>
@@ -247,56 +299,49 @@ export default function ProfileProf() {
               {editInfo === false ? (
                 <h1>********</h1>
               ) : (
-                <input
-                  type={hidePassword ? "password" : "text"}
-                  className="profileProfessionalInput"
-                  placeholder={passwordStudent}
-                  value={editPasswordStudent}
-                  onChange={(evt) => {
-                    setEditPasswordStudent(evt.target.value);
-                    checkPasswordMatch(evt.target.value);
-                  }}
-                />
+                <input type={hidePassword ? "password" : "text"} className="profileProfessionalInput" placeholder={passwordStudent} value={editPasswordStudent} onChange={(evt) => { setEditPasswordStudent(evt.target.value);checkPasswordMatch(evt.target.value);}}/>
               )}
               {editInfo === true ? (
                 <span onClick={() => setHidePassword(!hidePassword)} style={{ cursor: "pointer" }}>
-                  <Image
-                    alt=""
-                    className="redefinePasswordImage"
-                    height={100}
-                    width={100}
-                    src={hidePassword ? "/images/visibility_off.svg" : "/images/visibility.svg"}
-                  />
+                  <Image alt="" className="redefinePasswordImage" height={100} width={100} src={hidePassword ? "/images/visibility_off.svg" : "/images/visibility.svg"} />
                 </span>
-              ) : (
-                ""
-              )}
+              ) : ("")}
             </div>
             {editInfo === true ? (
-              <h1
-                className="textMessageValidatedPasswordTeacher"
-                style={{ color: editPasswordStudent.length < 8 ? "red" : "green" }}
-              >
+              <h1 className="textMessageValidatedPasswordTeacher" style={{ color: editPasswordStudent.length < 8 ? "red" : "green" }} >
                 {messagePassword}
               </h1>
-            ) : (
-              ""
-            )}
+            ) : ( "" )}
           </div>
+          <div className="profileProfContent">
+            <div className="profileProfDesc">
+              <h1>Face ID:</h1>
+              {editInfo === false ? (
+                <h1>{faceIdStudent ? "Ativado" : "Desativado"}</h1>
+              ) : (
+                <div className="profileFaceInline">
+                  {faceIdStudent === true ? (
+                    <h1>Ativado</h1>
+                  ) : (
+                    <h1>Desativado</h1>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+          {editInfo != false && faceIdStudent === true ? (
+            <button onClick={() => resetFaceId()} className="profileProfButton">Remover Face ID</button>
+          ) : ("")}
+          {editInfo != false && faceIdStudent === false ? (
+            <button onClick={() => aceptTermos()} className="profileProfButton">Habilitar Face ID</button>
+          ) : ("")}
           <div className="profileProfButtonBox">
             {editInfo === false ? (
               <button onClick={() => setEditInfo(true)} className="profileProfButton">
                 Editar informações
               </button>
             ) : (
-              <button
-                onClick={() => {
-                  setEditInfo(false);
-                  AuthenticationsAlerts();
-                  setHidePassword(true);
-                }}
-                className="profileProfButton"
-              >
+              <button onClick={() => {setEditInfo(false);AuthenticationsAlerts();setHidePassword(true);}} className="profileProfButton" >
                 Salvar
               </button>
             )}

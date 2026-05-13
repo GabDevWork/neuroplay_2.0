@@ -122,9 +122,21 @@ export default function Login() {
                 localStorage.setItem("id", data.id);
 
                 if (data.role === "Estudante") {
-                    router.push("/home/homeStudent");
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 3,
+                        alertText: "Login realizado com sucesso!",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => {router.push("/home/homeStudent")}]
+                    }
                 } else {
-                    router.push("/home/homeProfessional");
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 3,
+                        alertText: "Login realizado com sucesso!",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => {router.push("/home/homeProfessional")}]
+                    }
                 }
 
             } else {

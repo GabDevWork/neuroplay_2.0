@@ -5,7 +5,8 @@ import { TypeDataLevel, TypeDataAlerts } from "../type";
 import Alerts from "../alerts/alerts";
 
 export interface dataFaceId {
-    profId: number;
+    id: number;
+    userType: "student" | "professional";
     comandFaceId: () => void;
     onSuccess: () => void;
 }
@@ -77,47 +78,87 @@ export default function FaceId(props: dataFaceId) {
 
         const descriptorArray = Array.from(detection.descriptor);
 
-        try {
-            const response = await fetch("/api/saveFace", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    id: props.profId,
-                    face: descriptorArray
-                })
-            });
+        if(props.userType === "professional"){
+            try {
+                const response = await fetch(`/api/apiProfileProf?idProfessional=${props.id}&action=saveFaceId`, {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ faceId: descriptorArray })
+                });
 
-            if (response.status === 200) {
-                setshowAlerts(true)
-                dataAlerts = {
-                    alertType: 3,
-                    alertText: "Face registrada com sucesso!",
-                    alertButtons: ["Ok"],
-                    alertsCommans: [() => {
-                        setshowAlerts(false);
-                        props.onSuccess(); 
-                    }]
+                if (response.status === 200) {
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 3,
+                        alertText: "Face Id registrada com sucesso!",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => {
+                            setshowAlerts(false);
+                            props.onSuccess(); 
+                        }]
+                    }
+                } else {
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 5,
+                        alertText: "Erro ao registrar a face id",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => setshowAlerts(false)]
+                    }
                 }
-            } else {
+
+            } catch (error) {
+                console.error(error);
                 setshowAlerts(true)
                 dataAlerts = {
                     alertType: 5,
-                    alertText: "Erro ao registrar a face",
+                    alertText: "Erro inesperado ao registrar a face id",
                     alertButtons: ["Ok"],
                     alertsCommans: [() => setshowAlerts(false)]
                 }
             }
+        }else if(props.userType === "student"){
+            try {
+                const response = await fetch(`/api/apiProfileStudent?idStudent=${props.id}&action=saveFaceId`, {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ faceId: descriptorArray })
+                });
 
-        } catch (error) {
-            console.error(error);
-            setshowAlerts(true)
-            dataAlerts = {
-                alertType: 5,
-                alertText: "Erro inesperado ao registrar a face",
-                alertButtons: ["Ok"],
-                alertsCommans: [() => setshowAlerts(false)]
+                if (response.status === 200) {
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 3,
+                        alertText: "Face Id registrada com sucesso!",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => {
+                            setshowAlerts(false);
+                            props.onSuccess(); 
+                        }]
+                    }
+                } else {
+                    setshowAlerts(true)
+                    dataAlerts = {
+                        alertType: 5,
+                        alertText: "Erro ao registrar a face id",
+                        alertButtons: ["Ok"],
+                        alertsCommans: [() => setshowAlerts(false)]
+                    }
+                }
+
+            } catch (error) {
+                console.error(error);
+                setshowAlerts(true)
+                dataAlerts = {
+                    alertType: 5,
+                    alertText: "Erro inesperado ao registrar a face id",
+                    alertButtons: ["Ok"],
+                    alertsCommans: [() => setshowAlerts(false)]
+                }
             }
         }
     }
@@ -138,7 +179,7 @@ export default function FaceId(props: dataFaceId) {
                     
                     <div className="profileProfButtonBox faceIdButtonContainer">
                         <button onClick={registerFace} className="profileProfButton" disabled={!modelsLoaded}>
-                            {modelsLoaded ? "Registrar rosto" : "Carregando modelos..."}
+                            {modelsLoaded ? "Registrar rosto" : "Carregando..."}
                         </button>
                         <button onClick={props.comandFaceId} className="profileProfButton">
                             Cancelar
