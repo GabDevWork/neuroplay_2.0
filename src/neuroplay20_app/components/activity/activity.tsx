@@ -336,8 +336,8 @@ export default function Activy(props: dataActivity) {
                                                     <Image className="introDescAudio" alt="Animal" height={100} width={100} src="/images/volume_up.svg"/>
                                                 </div>
                                             </div>
-                                            <div className="OptionBox" style={{fontSize: "25px", fontWeight: "bold", flexDirection: "column", gap: "10px",backgroundColor: isListening ? '#7CC55C' : '#FFF', transition: 'all 0.3s ease'}}>
-                                                <Image className="introDescMicrofone" alt="Animal" height={200} width={200} onClick={toggleListening} src="/images/microfone.svg"/>
+                                            <div className="OptionBox" onClick={toggleListening} style={{fontSize: "25px", fontWeight: "bold", flexDirection: "column", gap: "10px",backgroundColor: isListening ? '#7CC55C' : '#FFF', transition: 'all 0.3s ease'}}>
+                                                <Image className="introDescMicrofone" alt="Animal" height={200} width={200} src="/images/microfone.svg"/>
                                                 {isListening ? "Estou te ouvindo" : "Toque para falar"}
                                             </div>
                                         </>
