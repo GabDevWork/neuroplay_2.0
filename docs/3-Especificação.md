@@ -19,7 +19,8 @@
 |RF-010| Disponibilizar relatórios dos alunos no perfil do profissional |    ALTA   |
 |RF-011| Poder atualizar foto e outras informações do perfil |    MÉDIA   |
 |RF-012| Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA   |
-
+|RF-013 | Funcional | Permitir autenticação do usuário por Face ID|    ALTA    | 
+|RF-014 | Funcional | Permitir a conversão em texto do áudio emitido pelo aluno nas atividades de voz|    ALTA    | 
 
 # 3.2 Requisitos Não Funcionais
 ---
@@ -105,6 +106,7 @@
 |  Fernanda, 36 anos              | Explorar com minha filha novas habilidades                 | Desenvolver sua autonomia de maneira divertida | RF 2, 4 e 5            |
 |  João, 6 anos              | Melhorar a dicção                 | Desenvolver sua dicção de maneira fácil e tranquila | RF 12            |
 |  Cida, 46 anos              | Acompanhar o desenvolvimento do seu filho                  | Acompanhar as atividades que a terapeuta recomendou de casa | RNF 09 e 10            |
+|  Barbara, 32 anos              | Cadastrar e auxiliar os alunos sobre o face id                | Faciliar o login no sistema dos alunos de casos graves | RNF 13          |
 
 ---
 💡 **Dica:** Explique sempre o motivo ou impacto da regra no sistema.
