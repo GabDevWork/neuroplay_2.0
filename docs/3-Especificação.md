@@ -46,6 +46,8 @@
 | ID    | Tipo do Requisito | Descrição do Requisito | Prioridade | 
 |-------|-------------------| -----------------------|------------|
 |RF-012 | Funcional | Disponibilizar gravação para que o aluno possa responder por aúdio |    ALTA    | 
+|RF-013 | Funcional | Permitir autenticação do usuário por Face ID|    ALTA    | 
+|RF-014 | Funcional | Permitir a conversão em texto do áudio emitido pelo aluno nas atividades de voz|    ALTA    | 
 |RNF-009| Não Funcional | O sistema deve estar hospedado e ser acessível por qualquer rede ou dispositivo.           |    ALTA  | 
 |RNF-010| Não Funcional | O sistema deve possuir um banco de dados em nuvem acessível.           |    ALTA  | 
 
