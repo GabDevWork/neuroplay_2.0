@@ -5,15 +5,15 @@
 
 ## 4.1 Arquitetura da Solução 
 
-A arquitetura da aplicação Neuroplay inicia-se quando o usuário acessa a aplicação por meio de uma URL, com o site hospedado na Vercel. Na página de acesso, o usuário insere seu login e senha. Em seguida, a aplicação envia requisições ao servidor, que realiza a comunicação com a API do Supabase, responsável por validar o usuário, a senha, as perguntas e as atividades armazenadas no banco de dados MySQL hospedado na própria plataforma.
+A arquitetura da aplicação Neuroplay inicia-se quando o usuário acessa a aplicação por meio de uma URL, com o site hospedado na Vercel. Na página de acesso, o usuário insere seu login e senha ou realiza a autenticação por reconhecimento facial utilizando a API Face-api.js. Em seguida, a aplicação envia requisições ao servidor, que realiza a comunicação com o banco de dados Oracle, responsável por validar o usuário, a senha, as perguntas e as atividades armazenadas no sistema.
 
-Nas atividades de fala, a aplicação se comunica com a API Web Speech, que converte a fala em texto (string), permitindo que o back-end realize a comparação e retorne o resultado ao front-end.
+Nas atividades de fala, a aplicação se comunica com a Web Speech API, que converte a fala em texto (string), permitindo que o back-end realize a comparação e retorne o resultado ao front-end.
 
 
 Diagrama de Arquitetura:
 
 
-![Arquitetura](./images/Tecnologias.jpeg)
+<img width="1530" height="1020" alt="Arquitetura_Neuroplay_2 0 (2)" src="https://github.com/user-attachments/assets/f2aba705-a4c2-4a46-bd52-75f2d25c69cd" />
 
 
 ---
@@ -22,18 +22,18 @@ Diagrama de Arquitetura:
 
 As tecnologias selecionadas para o projeto visam atender à necessidade de uma implementação ágil e escalável, priorizando uma pilha moderna que garanta alta performance e segurança. 
 
-Para a persistência de dados, utiliza-se o MySQL gerenciado via Supabase, um sistema de gerenciamento de banco de dados relacional que oferece confiabilidade e escalabilidade imediata por meio de uma infraestrutura de Backend-as-a-Service. 
+Para a persistência de dados, utiliza-se o Oracle Database, um sistema de gerenciamento de banco de dados relacional que oferece confiabilidade e escalabilidade imediata por meio de uma infraestrutura de Backend-as-a-Service. 
 
-No desenvolvimento do back-end, emprega-se o Node.js em conjunto com o TypeScript, o que permite a construção de uma API robusta e tipada, garantindo a detecção precoce de erros e facilitando a manutenção de fluxos assíncronos complexos. A interface do usuário é construída com React e Next.js, aproveitando recursos avançados como renderização do lado do servidor e otimização de performance para criar uma experiência fluida e responsiva, também sob a segurança do TypeScript. A interatividade é potencializada pela integração com a Web Speech API, que fornece recursos nativos de reconhecimento e síntese de voz diretamente no navegador.
+No desenvolvimento do back-end, emprega-se o Node.js em conjunto com o TypeScript, o que permite a construção de uma API robusta e tipada, garantindo a detecção precoce de erros e facilitando a manutenção de fluxos assíncronos complexos. A interface do usuário é construída com React e Next.js, aproveitando recursos avançados como renderização do lado do servidor e otimização de performance para criar uma experiência fluida e responsiva, também sob a segurança do TypeScript. A interatividade é potencializada pela integração com a Web Speech API, que fornece recursos nativos de reconhecimento e síntese de voz diretamente no navegador, além da utilização da Face-api.js, responsável pelas funcionalidades de reconhecimento facial e autenticação por Face ID presentes na aplicação.
 
 Toda a infraestrutura de hospedagem e deploy é realizada pela Vercel, garantindo um ciclo de entrega contínua onde cada atualização é publicada automaticamente em um ambiente de alta disponibilidade. Por fim, a gestão do código e do fluxo de trabalho é centralizada no GitHub, utilizando o Git para versionamento e o GitHub Projects com metodologia Kanban para o monitoramento de tarefas e organização das entregas de forma integrada e transparente.
 
 | Dimensão | Tecnologia Escolhida |
 |----------|----------------------|
-| Banco de Dados SGBD | MySQL |
+| Banco de Dados SGBD | Oracle |
 | Back-end | Node.js + TypeScript |
 | Front-end | React + Next.js + TypeScript |
-| Hospedagem / Deploy | Vercel + Supabase |
+| Hospedagem / Deploy | Vercel |
 | Gestão e Versionamento | GitHub e GitHub Projects (Kanban) |
 | Api Externa | Web Speech API |
 | Api Externa | Face-api.js |
