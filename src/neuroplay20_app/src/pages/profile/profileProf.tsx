@@ -1,10 +1,9 @@
-import * as faceapi from "face-api.js"; //Face ID
 import MenuTop from "../../../components/Top/menuTop"
 import Image from "next/image"
-// import { useRouter } from "next/router";
 import { useState, useEffect, useRef } from "react";
 import { TypeDataAlerts } from "../../../components/type";
 import Alerts from "../../../components/alerts/alerts";
+import FaceId from "../../../components/registerFaceId/faceId";
 import path from "path";
 
 let dataAlerts: TypeDataAlerts = {
@@ -17,6 +16,7 @@ let dataAlerts: TypeDataAlerts = {
 export default function ProfileProf() {
 
     const [showAlerts, setshowAlerts] = useState(false);
+    const [showFaceId, setshowFaceId] = useState(false);
     const regEx = /[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,8}(.[a-z{2,8}])?/g;
     const [messagePassword, setMessagePassword] = useState("");
     const [messageEmail, setMessageEmail] = useState("");
@@ -33,7 +33,7 @@ export default function ProfileProf() {
     const [hidePassword, setHidePassword] = useState(true);
     const [fileImgProfile, setFileImgProfile] = useState<any>(null);
     const [nameImgProfile, setNameImgProfile] = useState('')
-
+    const [faceIdProfessional, setFaceIdProfessional] = useState(false);
     const [editNameProfissional, setEditNameProfissional] = useState("");
     const [editUserProfessional, setEditUserProfessional] = useState("");
     const [editEmailProfessional, setEditEmailProfessional] = useState("");
@@ -41,24 +41,12 @@ export default function ProfileProf() {
     const [editPasswordProfessional, setEditPasswordProfessional] = useState("");
     const [otherProfessional, setOtherProfessional] = useState("")
 
-    //Face ID
-    const [faceEnabled, setFaceEnabled] = useState(false);
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const [modelsLoaded, setModelsLoaded] = useState(false);
-
     useEffect(() => {
         const storedId = localStorage.getItem("id");
         if (storedId) {
             getDataProfessional(storedId)
         }
     }, [editInfo])
-
-    //Face ID
-    useEffect(() => {
-        if (faceEnabled) {
-            loadModels().then(startVideo);
-        }
-    }, [faceEnabled]);
 
     async function getDataProfessional(idProf: string) {
         try {
@@ -77,6 +65,7 @@ export default function ProfileProf() {
                 setProfId(data.prof_id)
                 setPasswordProfessional(data.prof_password)
                 setEditPasswordProfessional(data.prof_password)
+                setFaceIdProfessional(data.prof_faceId != null && data.prof_faceId !== "" ? true : false);
                 if (data.prof_desc == "Professor") {
                     setOtherProfessional("Terapeuta")
                 } else if (data.prof_desc == "Terapeuta") {
@@ -273,100 +262,42 @@ export default function ProfileProf() {
         ? "/images/account_circle.svg"
         : `/uploads/${profileImage}`;
 
-    async function startVideo() {
+    // Callback para atualizar status quando rosto for cadastrado com sucesso
+    function handleFaceIdSuccess() {
+        setshowFaceId(false);
+        getDataProfessional(`${profId}`);
+    }
+
+    async function resetFaceId() {
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-            if (videoRef.current) {
-                videoRef.current.srcObject = stream;
+            const endpoint = `/api/apiProfileProf?idProfessional=${profId}&action=deleteFaceId`;
+            const response = await fetch(endpoint, { method: "PATCH", cache: "reload" })
+            if (response.status === 200) {
+                setshowAlerts(true)
+                dataAlerts = {
+                    alertType: 3,
+                    alertText: "Face Id removido com sucesso!",
+                    alertButtons: ["Ok"],
+                    alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                }
             }
-        } catch (err) {
-            console.error("Erro ao acessar câmera", err);
-        }
-    }
-
-    async function loadModels() {
-        const url = "/models";
-
-        await faceapi.nets.tinyFaceDetector.loadFromUri(url);
-        await faceapi.nets.faceLandmark68Net.loadFromUri(url);
-        await faceapi.nets.faceRecognitionNet.loadFromUri(url);
-
-        setModelsLoaded(true);
-    }
-
-    //Face ID
-    async function registerFace() {
-    if (!videoRef.current) return;
-
-    const detection = await faceapi
-        .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions())
-        .withFaceLandmarks()
-        .withFaceDescriptor();
-
-    if (!detection) {
-        setshowAlerts(true)
-        dataAlerts = {
-            alertType: 2,
-            alertText: "Nenhum rosto detectado 😢",
-            alertButtons: ["Tentar novamente"],
-            alertsCommans: [() => setshowAlerts(false)]
-        }
-        return;
-    }
-
-    const descriptorArray = Array.from(detection.descriptor);
-
-    try {
-        const response = await fetch("/api/saveFace", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                id: profId,
-                face: descriptorArray
-            })
-        });
-
-        if (response.status === 200) {
-            setshowAlerts(true)
-            dataAlerts = {
-                alertType: 3,
-                alertText: "Face registrada com sucesso!",
-                alertButtons: ["Ok"],
-                alertsCommans: [() => setshowAlerts(false)]
+            else {
+                setshowAlerts(true)
+                dataAlerts = {
+                    alertType: 5,
+                    alertText: "Erro ao remover Face Id, tente novamente mais tarde",
+                    alertButtons: ["Ok"],
+                    alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                }
             }
-        } else {
+        } catch (error) {
+            console.error("Error parsing response:", error);
             setshowAlerts(true)
             dataAlerts = {
                 alertType: 5,
-                alertText: "Erro ao registrar a face",
+                alertText: "Erro ao remover Face Id, tente novamente mais tarde",
                 alertButtons: ["Ok"],
-                alertsCommans: [() => setshowAlerts(false)]
-            }
-        }
-
-    } catch (error) {
-        console.error(error);
-        setshowAlerts(true)
-        dataAlerts = {
-            alertType: 5,
-            alertText: "Erro inesperado ao registrar a face",
-            alertButtons: ["Ok"],
-            alertsCommans: [() => setshowAlerts(false)]
-        }
-    }
-}
-    function handleFaceToggle(enabled: boolean) {
-        setFaceEnabled(enabled);
-
-        if (enabled) {
-            loadModels().then(startVideo);
-        } else {
-            // opcional: parar câmera
-            if (videoRef.current && videoRef.current.srcObject) {
-                const tracks = (videoRef.current.srcObject as MediaStream).getTracks();
-                tracks.forEach(track => track.stop());
+                alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
             }
         }
     }
@@ -374,6 +305,13 @@ export default function ProfileProf() {
     return (
         <div className="bodyProfileProf">
             {showAlerts && <Alerts dataAlert={dataAlerts} />}
+            {showFaceId && (
+                <FaceId 
+                    profId={profId} 
+                    comandFaceId={() => {setshowFaceId(false)}} 
+                    onSuccess={handleFaceIdSuccess} 
+                />
+            )}
             <div>
                 <MenuTop perfilProf={true} perfilStud={false} />
             </div>
@@ -436,41 +374,20 @@ export default function ProfileProf() {
                             <h1>Face ID:</h1>
 
                             {editInfo === false ? (
-                                <h1>{faceEnabled ? "Ativado" : "Desativado"}</h1>
+                                <h1>{faceIdProfessional ? "Ativado" : "Desativado"}</h1>
                             ) : (
                                 <div className="profileFaceInline">
-                                    <input
-                                        type="checkbox"
-                                        className="profileCheckboxInput"
-                                        checked={faceEnabled}
-                                        onChange={(e) => handleFaceToggle(e.target.checked)}
-                                    />
-                                    <span className="profileCheckboxText">Habilitar Face ID</span>
+                                    {faceIdProfessional === true ? (
+                                        <h1>Ativado</h1>
+                                    ) : (
+                                        <button onClick={() => setshowFaceId(true)} className="profileProfButton">Habilitar Face ID</button>  
+                                    )}
                                 </div>
                             )}
                         </div>
                     </div>
+                    {editInfo != false ? <button onClick={() => resetFaceId()} className="profileProfButton">Remover Face ID</button> : ''}
 
-                    {editInfo && faceEnabled && (
-                        <div className="profileProfContent">
-                            <div className="profileFaceContainer">
-
-                                <video
-                                    ref={videoRef}
-                                    autoPlay
-                                    muted
-                                    width={300}
-                                    height={200}
-                                    className="profileVideo"
-                                />
-
-                                <button onClick={registerFace} className="profileProfButton">
-                                    Registrar rosto
-                                </button>
-
-                            </div>
-                        </div>
-                    )}
                     <div className="profileProfButtonBox">
                         {editInfo == false ?
                             <button onClick={() => setEditInfo(true)} className="profileProfButton">Editar informações</button> :

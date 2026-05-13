@@ -21,6 +21,7 @@
 @import url(addStudents.css);
 @import url(progressStudents.css);
 @import url(reportStudents.css);
+@import url(faceId.css);
 
 :root {
   --background: #ffffff;
