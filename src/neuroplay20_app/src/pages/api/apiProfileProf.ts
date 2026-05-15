@@ -63,6 +63,39 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
                 return res.status(500).json({ message: "Erro interno do servidor" });
             }
         }
+    }else if(req.method === "PATCH"){
+        if(action === "deleteFaceId"){
+            try{
+                const connection = await pool.getConnection();
+                const [data]:any[] = await connection.query(`
+                    UPDATE professional SET 
+                    prof_faceId = NULL
+                    WHERE prof_id = ?;
+                `,[idProfessional]);
+
+                connection.release();
+                return res.status(200).json("Ok");
+            }catch(error){
+                console.error("Erro na API de login:", error);
+                return res.status(500).json({ message: "Erro interno do servidor" });
+            }
+        }else if(action === "saveFaceId"){
+            const { faceId } = req.body;
+            try{
+                const connection = await pool.getConnection();
+                const [data]:any[] = await connection.query(`
+                    UPDATE professional SET 
+                    prof_faceId = ?
+                    WHERE prof_id = ?;
+                `,[JSON.stringify(faceId), idProfessional]);
+
+                connection.release();
+                return res.status(200).json("Ok");
+            }catch(error){
+                console.error("Erro na API de login:", error);
+                return res.status(500).json({ message: "Erro interno do servidor" });
+            }
+        }
     }else{
         return res.status(405).json({ message: "Method unauthorized" });
     }

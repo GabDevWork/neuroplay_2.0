@@ -1,9 +1,10 @@
 import mysql from 'mysql2/promise';
 
 const pool = mysql.createPool({
-    host: '192.168.56.10',
+    host: '137.131.193.98',
+    port: 28142,
     user: 'neuroplay',
-    password: 'neuroplay',
+    password: 'n$uroPl@y123456',
     database: 'neuroplay',
     waitForConnections: true,
     connectionLimit: 10,

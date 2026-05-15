@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { TypeDataLevel, TypeDataAlerts } from "../type";
 import Alerts from "../alerts/alerts";
 import MenuTop from "../Top/menuTop";
@@ -42,6 +42,9 @@ export default function Activy(props: dataActivity) {
     const [anotherOptionAudio, setAnotherOptionAudio] = useState([""]);
     let currentActivity = activities[currentIndex];
     const [showAlerts, setshowAlerts] = useState(false);
+    const [isListening, setIsListening] = useState(false);
+    const [speechSupported, setSpeechSupported] = useState(true);
+    const recognitionRef = useRef<any>(null);
     const now =  Date.now()
     const router = useRouter();
 
@@ -49,6 +52,10 @@ export default function Activy(props: dataActivity) {
         if (props.dataLevel) {
             setActivities([]);
             setCurrentIndex(0);
+        }
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            setSpeechSupported(false);
         }
     }, [props.dataLevel]);
 
@@ -69,13 +76,13 @@ export default function Activy(props: dataActivity) {
     };
 
     const playAudioAnimalDescription = () => {
-        console.log(props.dataLevel.levelAudioDesc)
         const audio = new Audio(`/assets/${props.dataLevel.levelAudioDesc}`);
         audio.play();
     };
 
     function checkAnswer(option: string) {
-        if (option === currentActivity.answer) {
+
+        if (option.toLowerCase() === currentActivity.answer.toLowerCase()) {
             setshowAlerts(true)
             dataAlerts = {
                 alertType: 3,
@@ -92,7 +99,9 @@ export default function Activy(props: dataActivity) {
             setshowAlerts(true)
             dataAlerts = {
                 alertType: 4,
-                alertText: `Resposta incorreta, a resposta correta é: ${currentActivity.answer}`,
+                alertText: option === "ERRO_VOZ" ? 
+                    `Não consegui entender. A letra era: ${currentActivity.answer}` : 
+                    `Resposta incorreta, a resposta correta é: ${currentActivity.answer}`,
                 alertButtons: ["Proxima pergunta"],
                 alertsCommans: [()=>{setshowAlerts(false)}]
             }
@@ -184,6 +193,85 @@ export default function Activy(props: dataActivity) {
         setAnimalDescription("boxAnimalDescription")
     }
 
+    const toggleListening = () => {
+        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            alert("Seu navegador não suporta reconhecimento de voz.");
+            return;
+        }
+
+        if (isListening) {
+            stopRecognition();
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+        recognitionRef.current = recognition;
+
+        recognition.lang = "pt-BR";
+        recognition.continuous = true; 
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => setIsListening(true);
+
+        recognition.onresult = (event: any) => {
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                const result = event.results[i];
+                const textoTranscrito = result[0].transcript.toLowerCase().trim();
+                const respostaCorreta = currentActivity.answer.toLowerCase();
+                const variacoes: { [key: string]: string[] } = {
+                    "a": ["a", "á", "ah", "há", "hã", "áhh"],
+                    "e": ["e", "é", "eh", "ê"],
+                    "i": ["i", "í", "ih"],
+                    "o": ["o", "ó", "ô", "oh", "ou"],
+                    "u": ["u", "ú", "uh"]
+                };
+
+                const listaAceitos = variacoes[respostaCorreta] || [respostaCorreta];
+                const palavras = textoTranscrito.split(' ');
+
+                // 1. CASO DE ACERTO: Instantâneo (mesmo se for resultado intermediário)
+                const acertou = listaAceitos.some(p => palavras.includes(p));
+
+                if (acertou) {
+                    stopRecognition();
+                    checkAnswer(currentActivity.answer);
+                    return; // Encerra a função aqui
+                }
+
+                // 2. CASO DE ERRO: Só validamos o erro quando o navegador "confirma" o que ouviu (isFinal)
+                if (result.isFinal && textoTranscrito !== "") {
+                    stopRecognition();
+                    checkAnswer("ERRO_VOZ"); 
+                    return;
+                }
+            }
+        };
+
+        recognition.onerror = (event: any) => {
+            if (event.error !== 'aborted') {
+                stopRecognition();
+                // Opcional: Se não houver fala, avisa o usuário sem contar como erro no exercício
+                if (event.error === 'no-speech') {
+                    alert("Não consegui ouvir. Tente novamente.");
+                }
+            }
+        };
+
+        recognition.onend = () => setIsListening(false);
+        recognition.start();
+    };
+
+    const stopRecognition = () => {
+        if (recognitionRef.current) {
+            recognitionRef.current.stop();
+            recognitionRef.current = null;
+        }
+        setIsListening(false);
+    };
+
     return (
         <div className='activity'>
             {showAlerts&& <Alerts dataAlert={dataAlerts}/>}
@@ -206,38 +294,54 @@ export default function Activy(props: dataActivity) {
                             <>
                                 <div className="activityQuestion"><h1 className="activityQuestionText">{currentActivity.question}</h1></div>
                                 <div className="questionsOptions">
-                                    {currentActivity.optionA != ''?
+                                    {/* Se existe opção A, mostra os botões normais */}
+                                    {currentActivity.optionA && currentActivity.optionA.trim() !== '' ? (
+                                    <>
                                         <div className="OptionBox">
-                                            <div className="option" onClick={()=> {checkAnswer(currentActivity.optionA)}}>
-                                                {currentActivity.optionA}
+                                            <div className="option" onClick={() => checkAnswer(currentActivity.optionA)}>{currentActivity.optionA}</div>
+                                            <Image className="introDescAudio" alt="Som" height={100} width={100} onClick={() => playAudioOptions(currentActivity.optionA, currentIndex)} src="/images/volume_up.svg" />
+                                        </div>
+                                        {currentActivity.optionB && currentActivity.optionB.trim() !== ''?
+                                            <div className="OptionBox">
+                                                <div className="option" onClick={()=> {checkAnswer(currentActivity.optionB)}}>
+                                                    {currentActivity.optionB}
+                                                </div>
+                                                <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionB, currentIndex)} src="/images/volume_up.svg"/>
+                                            </div>:''
+                                        }
+                                        {currentActivity.optionC && currentActivity.optionC.trim() !== ''?
+                                            <div className="OptionBox">
+                                                <div className="option" onClick={()=> {checkAnswer(currentActivity.optionC)}}>
+                                                    {currentActivity.optionC}
+                                                </div>
+                                                <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionC, currentIndex)} src="/images/volume_up.svg"/>
+                                            </div>:''
+                                        }
+                                        {currentActivity.optionD && currentActivity.optionD.trim() !== ''?
+                                            <div className="OptionBox">
+                                                <div className="option" onClick={()=> {checkAnswer(currentActivity.optionD)}}>
+                                                    {currentActivity.optionD}
+                                                </div>
+                                                <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionD, currentIndex)} src="/images/volume_up.svg"/>
+                                            </div>:''
+                                        }
+                                    </>
+                                    ) : (
+                                        <>
+                                            <div className="OptionBox" style={{justifyContent:'space-between'}}>
+                                                <div className="OptionBox" onClick={()=>playAudioOptions(currentActivity.answer, currentIndex)}>
+                                                    <div className="option">
+                                                        {currentActivity.answer}
+                                                    </div>
+                                                    <Image className="introDescAudio" alt="Animal" height={100} width={100} src="/images/volume_up.svg"/>
+                                                </div>
                                             </div>
-                                            <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionA, currentIndex)} src="/images/volume_up.svg"/>
-                                        </div>:''
-                                    }
-                                    {currentActivity.optionB != ''?
-                                        <div className="OptionBox">
-                                            <div className="option" onClick={()=> {checkAnswer(currentActivity.optionB)}}>
-                                                {currentActivity.optionB}
+                                            <div className="OptionBox" onClick={toggleListening} style={{fontSize: "25px", fontWeight: "bold", flexDirection: "column", gap: "10px",backgroundColor: isListening ? '#7CC55C' : '#FFF', transition: 'all 0.3s ease'}}>
+                                                <Image className="introDescMicrofone" alt="Animal" height={200} width={200} src="/images/microfone.svg"/>
+                                                {isListening ? "Estou te ouvindo" : "Toque para falar"}
                                             </div>
-                                            <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionB, currentIndex)} src="/images/volume_up.svg"/>
-                                        </div>:''
-                                    }
-                                    {currentActivity.optionC != ''?
-                                        <div className="OptionBox">
-                                            <div className="option" onClick={()=> {checkAnswer(currentActivity.optionC)}}>
-                                                {currentActivity.optionC}
-                                            </div>
-                                            <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionC, currentIndex)} src="/images/volume_up.svg"/>
-                                        </div>:''
-                                    }
-                                    {currentActivity.optionD != ''?
-                                        <div className="OptionBox">
-                                            <div className="option" onClick={()=> {checkAnswer(currentActivity.optionD)}}>
-                                                {currentActivity.optionD}
-                                            </div>
-                                            <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={()=>playAudioOptions(currentActivity.optionD, currentIndex)} src="/images/volume_up.svg"/>
-                                        </div>:''
-                                    }
+                                        </>
+                                    )}
                                 </div>
                             </>
                         )
