@@ -223,26 +223,27 @@ export default function Activy(props: dataActivity) {
             return;
         }
 
-        if (isListening) {
-            stopRecognition();
-            return;
-        }
-
         const recognition = new SpeechRecognition();
         recognitionRef.current = recognition;
 
         recognition.lang = "pt-BR";
-        recognition.continuous = true; 
+        recognition.continuous = false; 
         recognition.interimResults = true;
         recognition.maxAlternatives = 1;
+
+        let hasProcessed = false; // Flag para garantir um único log por clique no microfone
 
         recognition.onstart = () => setIsListening(true);
 
         recognition.onresult = (event: any) => {
+            if (hasProcessed) return;
+
             for (let i = event.resultIndex; i < event.results.length; ++i) {
                 const result = event.results[i];
-                const textoTranscrito = result[0].transcript.toLowerCase().trim();
+                // Removemos pontos finais que o Chrome as vezes coloca (ex: "a.")
+                const textoTranscrito = result[0].transcript.toLowerCase().replace(/\./g, '').trim();
                 const respostaCorreta = currentActivity.answer.toLowerCase();
+                
                 const variacoes: { [key: string]: string[] } = {
                     "a": ["a", "á", "ah", "há", "hã", "áhh"],
                     "e": ["e", "é", "eh", "ê"],
@@ -252,41 +253,34 @@ export default function Activy(props: dataActivity) {
                 };
 
                 const listaAceitos = variacoes[respostaCorreta] || [respostaCorreta];
-                const palavras = textoTranscrito.split(' ');
-
-                //CASO DE ACERTO
-                const acertou = listaAceitos.some(p => palavras.includes(p));
+                
+                // Verificação robusta: se o texto contém a letra ou é a própria letra
+                const acertou = listaAceitos.some(v => 
+                    textoTranscrito === v || 
+                    textoTranscrito.split(' ').includes(v)
+                );
 
                 if (acertou) {
-                    // Registra no banco de dados como correto e salva o que o sistema entendeu
+                    hasProcessed = true;
                     saveVoiceLog("CORRECT_ANSWER", textoTranscrito);
                     stopRecognition();
                     checkAnswer(currentActivity.answer);
-                    return; 
+                    break;
                 }
 
-                //CASO DE ERRO
+                // Só registra erro se for o resultado FINAL e não tiver acertado acima
                 if (result.isFinal && textoTranscrito !== "") {
-                    // Registra no banco de dados como erro e salva o que o sistema entendeu
+                    hasProcessed = true;
                     saveVoiceLog("WRONG_OPTION", textoTranscrito);
                     stopRecognition();
                     checkAnswer("ERRO_VOZ"); 
-                    return;
-                }
-            }
-        };
-
-        recognition.onerror = (event: any) => {
-            if (event.error !== 'aborted') {
-                stopRecognition();
-                // Opcional: Se não houver fala, avisa o usuário sem contar como erro no exercício
-                if (event.error === 'no-speech') {
-                    alert("Não consegui ouvir. Tente novamente.");
+                    break;
                 }
             }
         };
 
         recognition.onend = () => setIsListening(false);
+        recognition.onerror = () => setIsListening(false);
         recognition.start();
     };
 

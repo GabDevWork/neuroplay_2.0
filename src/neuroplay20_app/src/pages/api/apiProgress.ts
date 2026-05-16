@@ -54,6 +54,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
                     FROM progress pr
                     )
                     SELECT 
+                    s.stu_id,
                     s.stu_name,
                     up.prog_lev_id,
                     DATE_FORMAT(up.prog_date, '%d/%m/%Y') AS prog_date
