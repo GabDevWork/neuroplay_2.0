@@ -1,6 +1,5 @@
 import MenuTop from "../../../components/Top/menuTop"
 import { useState, useEffect } from "react";
-import { useRouter } from "next/router";
 import Alerts from "../../../components/alerts/alerts";
 import { TypeDataAlerts } from "../../../components/type";
 import Image from "next/image";
@@ -14,7 +13,6 @@ let dataAlerts:TypeDataAlerts ={
 
 export default function AddStudents(){
 
-    const router = useRouter()
     const [idProfessional, setIdProfessional] = useState("");
     const [childName, setChildName] = useState("");
     const [childAge, setChildAge] = useState("");

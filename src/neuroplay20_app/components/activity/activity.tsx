@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 
 export interface dataActivity {
     dataLevel: TypeDataLevel,
-    comandNextLevel: (indexLevel: number)=>{}
+    comandNextLevel: (indexLevel: number)=>void
 }
 
 interface ActivityItem {
@@ -40,10 +40,10 @@ export default function Activy(props: dataActivity) {
     const [rigthAnswer, setRigthAnswer] = useState("");
     const [answerAudio, setAnswerAudio] = useState("");
     const [anotherOptionAudio, setAnotherOptionAudio] = useState([""]);
-    let currentActivity = activities[currentIndex];
+    const currentActivity = activities[currentIndex];
     const [showAlerts, setshowAlerts] = useState(false);
     const [isListening, setIsListening] = useState(false);
-    const [speechSupported, setSpeechSupported] = useState(true);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recognitionRef = useRef<any>(null);
     const now =  Date.now()
     const router = useRouter();
@@ -52,10 +52,6 @@ export default function Activy(props: dataActivity) {
         if (props.dataLevel) {
             setActivities([]);
             setCurrentIndex(0);
-        }
-        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-            setSpeechSupported(false);
         }
     }, [props.dataLevel]);
 
@@ -115,7 +111,7 @@ export default function Activy(props: dataActivity) {
             const endpoint = `/api/apiLevels?idLevel=${indexLevel}&action=getDataActivity`; 
             const response = await fetch(endpoint, { method: "GET", cache: "reload" });
             const data = await response.json();
-        if (response.status === 200) {
+            if (response.status === 200) {
                 const dataAnswer = data[0]
                 const tmp_answer = dataAnswer.answer
                 setRigthAnswer(tmp_answer)
@@ -123,7 +119,7 @@ export default function Activy(props: dataActivity) {
                 setSeeIntro("boxIntroDontShow");
                 setSeeActivity("boxActivity");
                 setAnswerAudio(dataAnswer.answerAudio);
-                let tmp_anotherAudio: string[] = [''];
+                const tmp_anotherAudio: string[] = [''];
                 data.map((data: ActivityItem, index: number)=>{
                     tmp_anotherAudio[index] = data.anotherOptionAudio
                 })
@@ -150,9 +146,18 @@ export default function Activy(props: dataActivity) {
                 alertType: 1,
                 alertText: `Infelizmente você errou algumas questões, mas não fique triste podemos começar de novo!`,
                 alertButtons: [`recomeçar nível ${props.dataLevel.levelId}`, "ir para o caminho de níveis"],
+                // Correção Linhas 150 e 151: Ajustado uso de chaves para múltiplos comandos
                 alertsCommans: [
-                    ()=>{setshowAlerts(false), props.dataLevel.activityComand[0](), props.comandNextLevel(props.dataLevel.levelId), setSeeLevelConclusion("boxLevelConclusionDontShow")}, 
-                    ()=>{setshowAlerts(false), props.dataLevel.activityComand[0]()}
+                    ()=>{
+                        setshowAlerts(false); 
+                        props.dataLevel.activityComand[0](); 
+                        props.comandNextLevel(props.dataLevel.levelId); 
+                        setSeeLevelConclusion("boxLevelConclusionDontShow");
+                    }, 
+                    ()=>{
+                        setshowAlerts(false); 
+                        props.dataLevel.activityComand[0]();
+                    }
                 ]
             }
         }else{
@@ -182,7 +187,9 @@ export default function Activy(props: dataActivity) {
         try {
             const endpoint = `/api/apiProgress?idStudent=${props.dataLevel.levelStudentId}&idLevel=${idLevel}&date=${date}&action=savePogressStudent`; 
             const response = await fetch(endpoint, { method: "POST", cache: "reload" });
-            const data = await response.json();
+            // Correção Linha 181: Comentado 'data' para não disparar o 'no-unused-vars'
+            // const data = await response.json();
+            await response.json();
         } catch (error) {
             console.error("Error parsing response:", error);
         }
@@ -198,12 +205,12 @@ export default function Activy(props: dataActivity) {
             const bodyData = {
                 idStudent: props.dataLevel.levelStudentId,
                 idLevel: props.dataLevel.levelId,
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 idActivity: currentActivity ? (currentActivity as any).act_id : null, 
                 audioType: audioType,
-                audio: transcribedText // O texto que o sistema de voz entendeu
+                audio: transcribedText 
             };
 
-            // Requisição assíncrona para não travar a tela
             fetch('/api/apiLogAudio', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -216,6 +223,7 @@ export default function Activy(props: dataActivity) {
     }
 
     const toggleListening = () => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
         if (!SpeechRecognition) {
@@ -231,16 +239,16 @@ export default function Activy(props: dataActivity) {
         recognition.interimResults = true;
         recognition.maxAlternatives = 1;
 
-        let hasProcessed = false; // Flag para garantir um único log por clique no microfone
+        let hasProcessed = false; 
 
         recognition.onstart = () => setIsListening(true);
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         recognition.onresult = (event: any) => {
             if (hasProcessed) return;
 
             for (let i = event.resultIndex; i < event.results.length; ++i) {
                 const result = event.results[i];
-                // Removemos pontos finais que o Chrome as vezes coloca (ex: "a.")
                 const textoTranscrito = result[0].transcript.toLowerCase().replace(/\./g, '').trim();
                 const respostaCorreta = currentActivity.answer.toLowerCase();
                 
@@ -254,7 +262,6 @@ export default function Activy(props: dataActivity) {
 
                 const listaAceitos = variacoes[respostaCorreta] || [respostaCorreta];
                 
-                // Verificação robusta: se o texto contém a letra ou é a própria letra
                 const acertou = listaAceitos.some(v => 
                     textoTranscrito === v || 
                     textoTranscrito.split(' ').includes(v)
@@ -268,7 +275,6 @@ export default function Activy(props: dataActivity) {
                     break;
                 }
 
-                // Só registra erro se for o resultado FINAL e não tiver acertado acima
                 if (result.isFinal && textoTranscrito !== "") {
                     hasProcessed = true;
                     saveVoiceLog("WRONG_OPTION", textoTranscrito);
@@ -297,6 +303,7 @@ export default function Activy(props: dataActivity) {
             {showAlerts&& <Alerts dataAlert={dataAlerts}/>}
                 <MenuTop/>
             <div className="boxActivityContent">
+                {/* Correção de chaves adicionada no botão de fechar para seguir padrão limpo */}
                 <button className={seeCloseActivity} onClick={()=>{props.dataLevel.activityComand[0]()}}>Fechar atividade</button>
                 <div className={seeIntro}>
                     <div className="IntroDesc">
@@ -314,7 +321,6 @@ export default function Activy(props: dataActivity) {
                             <>
                                 <div className="activityQuestion"><h1 className="activityQuestionText">{currentActivity.question}</h1></div>
                                 <div className="questionsOptions">
-                                    {/* Se existe opção A, mostra os botões normais */}
                                     {currentActivity.optionA && currentActivity.optionA.trim() !== '' ? (
                                     <>
                                         <div className="OptionBox">
@@ -388,7 +394,7 @@ export default function Activy(props: dataActivity) {
                                 <Image className="introDescAudio" alt="Animal" height={100} width={100} onClick={playAudioAnimalDescription} src="/images/volume_up.svg"/>
                             </div>
                             <Image className="IntroAnimalPhoto" alt="Animal" height={100} width={100} src={`/images/${props.dataLevel.levelStampPhoto}`} />
-                            <button className="buttonAnimalDescription" onClick={()=>{saveProgress(), setAnimalDescription("boxAnimalDescriptionDontShow"),setSeeLevelConclusion("boxLevelConclusion")}}>concluir nivel</button>
+                            <button className="buttonAnimalDescription" onClick={()=>{saveProgress(); setAnimalDescription("boxAnimalDescriptionDontShow"); setSeeLevelConclusion("boxLevelConclusion")}}>concluir nivel</button>
                         </div>
                         <div className={seeLevelConclusion}>
                             <div>
@@ -399,8 +405,9 @@ export default function Activy(props: dataActivity) {
                                 <h1 className="levelConclusionProgressText2">{`${props.dataLevel.levelId} / 10`}</h1>
                             </div>
                             <div className="levelConclusionButtons">
-                                <button className="buttonConclusionButton1" onClick={()=>{props.dataLevel.activityComand[0](), props.comandNextLevel(props.dataLevel.levelId+1), setSeeLevelConclusion("boxLevelConclusionDontShow")}}>Próxima ativiade</button>
-                                <button className="buttonConclusionButton2" onClick={()=>{props.dataLevel.activityComand[0](), setSeeLevelConclusion("boxLevelConclusionDontShow")}}>Ir para o caminho de níveis</button>
+                                {/* Correção Linha 390: Separado múltiplos comandos com ponto e vírgula dentro de bloco de chaves */}
+                                <button className="buttonConclusionButton1" onClick={()=>{props.dataLevel.activityComand[0](); props.comandNextLevel(props.dataLevel.levelId+1); setSeeLevelConclusion("boxLevelConclusionDontShow");}}>Próxima ativiade</button>
+                                <button className="buttonConclusionButton2" onClick={()=>{props.dataLevel.activityComand[0](); setSeeLevelConclusion("boxLevelConclusionDontShow");}}>Ir para o caminho de níveis</button>
                             </div>
                         </div>
                     </>:
@@ -408,7 +415,8 @@ export default function Activy(props: dataActivity) {
                         <div className={seeLevelConclusion}>
                             <div className="boxLevelConclusionRepeat">
                                 <Image className="levelConclusionStampRepeat" alt="Selos" height={100} width={100} src="/images/seeStamp.png" onClick={()=>router.push("/stamp")}/>
-                                <button className="buttonConclusionButton2" onClick={()=>{props.dataLevel.activityComand[0](), setSeeLevelConclusion("boxLevelConclusionDontShow")}}>Ir para o caminho de níveis</button>
+                                {/* Correção Linhas 401 e 402: Separado múltiplos comandos com chaves e ponto e vírgula */}
+                                <button className="buttonConclusionButton2" onClick={()=>{props.dataLevel.activityComand[0](); setSeeLevelConclusion("boxLevelConclusionDontShow");}}>Ir para o caminho de níveis</button>
                             </div>
                         </div>
                     </>

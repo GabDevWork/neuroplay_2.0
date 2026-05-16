@@ -30,7 +30,7 @@ export default async function AudioLogHandler(req: NextApiRequest, res: NextApiR
             const connection = await pool.getConnection();
             
             // Busca os logs do aluno cruzando com o nome do nível
-            const [rows]: any[] = await connection.query(`
+            const [rows]: unknown[] = await connection.query(`
                 SELECT 
                 al.log_timestamp, 
                 al.log_lev_id,

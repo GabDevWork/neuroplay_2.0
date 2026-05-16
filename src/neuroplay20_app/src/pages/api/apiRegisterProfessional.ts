@@ -5,7 +5,7 @@ export default async function RegisterProfessional(req: NextApiRequest, res: Nex
   const { nome, descricao, email, username, password} = req.query;
   try{
     const connection = await pool.getConnection();
-    const [rowsUser]:any[] = await connection.query(`
+    const [rowsUser]:unknown[] = await connection.query(`
       SELECT prof_user AS username FROM professional 
       WHERE prof_user = ?
       UNION
@@ -19,10 +19,11 @@ export default async function RegisterProfessional(req: NextApiRequest, res: Nex
     }else{
       try{
         const connection = await pool.getConnection();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const [result]:any[] = await connection.query("SELECT MAX(prof_id) AS lastId FROM professional");
         const lastId = (result)[0].lastId || 0;
         const newId = lastId + 1;  
-        const [rows_user]:any[] = await connection.query(`
+        await connection.query(`
           INSERT INTO professional (prof_id, prof_desc, prof_name, prof_email, prof_user, prof_password) VALUES (?, ?, ?, ?, ?, ?);`,[newId, descricao, nome, email, username, password]
         );
         connection.release();

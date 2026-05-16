@@ -1,7 +1,6 @@
 import * as faceapi from "face-api.js";
-import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { TypeDataLevel, TypeDataAlerts } from "../type";
+import { TypeDataAlerts } from "../type";
 import Alerts from "../alerts/alerts";
 
 export interface dataFaceId {

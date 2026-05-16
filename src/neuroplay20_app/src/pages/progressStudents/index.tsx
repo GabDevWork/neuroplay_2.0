@@ -75,8 +75,8 @@ export default function ProgressStudents(){
                         <h1>Log de Audios</h1>
                     </div>
                     <div className="infoProgressStudentsContent">
-                        {studentsData.map((data)=>(
-                            <StudentsProgress studentsData={data}/>
+                        {studentsData.map((data, index)=>(
+                            <StudentsProgress studentsData={data} key={index}/>
                         ))}
                     </div>
                 </div>

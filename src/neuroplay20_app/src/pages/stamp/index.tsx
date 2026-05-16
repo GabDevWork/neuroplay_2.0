@@ -63,8 +63,8 @@ export default function Stamp(){
             const data = await response.json();
             if(response.status === 200){
                 setStampQtd(data.length);
-                let tmp_name:string[] = [""], tmp_photo:string[] = [""], tmp_desc:string[] = [""], tmp_audio:string[] = ['']
-                let tmp_num = numStamps
+                const tmp_name:string[] = [""], tmp_photo:string[] = [""], tmp_desc:string[] = [""], tmp_audio:string[] = ['']
+                const tmp_num = numStamps
                 data.map((u:dataStamp, index:number)=>{
                     tmp_name[index] = u.aniName;
                     tmp_photo[index] = u.stampPhoto;
@@ -126,7 +126,7 @@ export default function Stamp(){
                     {seeAnimalStamp[0] ?
                         <div className="rowStamp">
                             {numStamps.map((i, index)=>(
-                                <div className="stampContent">
+                                <div className="stampContent" key={index}>
                                     <div className="stampItem">
                                         {i != 0 ?
                                             <Image alt="" className="stampImage" height={100} width={100} src={`/images/${photoStamp[index]}`}/>
@@ -141,7 +141,7 @@ export default function Stamp(){
                     : seeAnimalStamp[1] ?
                         <div className="rowAnimal">
                             {numStamps.map((i, index)=>(
-                                <div className="animalContent">
+                                <div className="animalContent" key={index}>
                                     <div className="animalItem">
                                         {i != 0 ?
                                             <Image alt="" className="animalImage" height={100} width={100} src={`/images/${photoStamp[index]}`}/>

@@ -6,7 +6,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
     if(req.method === "GET"){
         try{
             const connection = await pool.getConnection();
-            const [rows_user]:any[] = await connection.query(`
+            const [rows_user]:unknown[] = await connection.query(`
                 SELECT prof_user AS username, 'Profissional' AS role, prof_id AS id 
                 FROM professional 
                 WHERE prof_user = ?
@@ -32,7 +32,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
         if (action == "redefinePassProfessional"){
             try{
             const connection = await pool.getConnection();
-            const [rows_user]:any[] = await connection.query(`
+            await connection.query(`
                 UPDATE professional SET prof_password = ? WHERE prof_id = ?;
                 `,[ password, userId]
             );
@@ -45,7 +45,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
         }else if (action == "redefinePassStudent"){
             try{
             const connection = await pool.getConnection();
-            const [rows_user]:any[] = await connection.query(`
+            await connection.query(`
                 UPDATE student SET stu_password = ? WHERE stu_id = ?;
                 `,[ password, userId]
             );

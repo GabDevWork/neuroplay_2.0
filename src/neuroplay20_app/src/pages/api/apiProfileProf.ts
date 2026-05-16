@@ -7,7 +7,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "getDataProfessional"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                const [data]:unknown[] = await connection.query(`
                     SELECT * FROM professional WHERE prof_id = ?;
                 `,[idProfessional]
                 );
@@ -28,7 +28,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "saveDataProfessionalPhoto"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE professional SET 
                     prof_email = ?,
                     prof_user = ?,
@@ -47,7 +47,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         }else if(action === "saveDataProfessional"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE professional SET 
                     prof_email = ?,
                     prof_user = ?,
@@ -67,7 +67,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "deleteFaceId"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE professional SET 
                     prof_faceId = NULL
                     WHERE prof_id = ?;
@@ -83,7 +83,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
             const { faceId } = req.body;
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE professional SET 
                     prof_faceId = ?
                     WHERE prof_id = ?;

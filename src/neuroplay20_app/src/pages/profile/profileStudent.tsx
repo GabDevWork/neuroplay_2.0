@@ -25,10 +25,10 @@ export default function ProfileStudent() {
   const [userStudent, setUserStudent] = useState("");
   const [passwordStudent, setPasswordStudent] = useState("");
   const [hidePassword, setHidePassword] = useState(true);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [fileImgProfile, setFileImgProfile] = useState<any>(null);
   const [nameImgProfile, setNameImgProfile] = useState("");
   const [faceIdStudent, setFaceIdStudent] = useState(false);
-  const [editNameStudent, setEditNameStudent] = useState("");
   const [editUserStudent, setEditUserStudent] = useState("");
   const [editPasswordStudent, setEditPasswordStudent] = useState("");
 
@@ -46,7 +46,6 @@ export default function ProfileStudent() {
       const data = await response.json();
       if (response.status === 200) {
         setNameStudent(data.stu_name);
-        setEditNameStudent(data.stu_name);
         setUserStudent(data.stu_user);
         setEditUserStudent(data.stu_user);
         setStuId(data.stu_id);
@@ -118,7 +117,6 @@ export default function ProfileStudent() {
       try {
         const endpoint = `/api/apiProfileStudent?idStudent=${idStudent}&userStudent=${editUserStudent}&passwordStudent=${editPasswordStudent}&profileImage=${nameImgProfile}&action=saveDataStudentPhoto`;
         const response = await fetch(endpoint, { method: "POST", cache: "reload" });
-        const data = await response.json();
         if (response.status === 200) {
           setshowAlerts(true);
           dataAlerts = {
@@ -145,7 +143,6 @@ export default function ProfileStudent() {
       try{
         const endpoint = `/api/apiProfileStudent?idStudent=${idStudent}&userStudent=${editUserStudent}&passwordStudent=${editPasswordStudent}&action=saveDataStudent`;
         const response = await fetch(endpoint, { method: "POST", cache: "reload" });
-        const data = await response.json();
         if (response.status === 200) {
           setshowAlerts(true);
           dataAlerts = {
@@ -170,6 +167,7 @@ export default function ProfileStudent() {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const addImgIcon = (evt: any) => {
     const name = nameStudent.replaceAll(" ", "");
     const docfiles = evt.target.files[0];
@@ -190,16 +188,14 @@ export default function ProfileStudent() {
           method: "POST",
           body: formData,
         });
-        const textResponse = await response.text();
         try {
-          const dataResponse = JSON.parse(textResponse);
           return response.status;
         } catch (error) {
-          return "error";
+          return error;
         }
       } catch (error) {
         console.error("Falha no upload:", error);
-        return "error";
+        return error;
       }
     }
   }
@@ -253,7 +249,7 @@ export default function ProfileStudent() {
       alertType: 5,
       alertText: "Ao prosseguir, declaro que li e concordo com os Termos de Uso e a Política de Privacidade, autorizando a coleta, armazenamento e tratamento dos meus dados biométricos faciais para fins de autenticação e identificação no sistema, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).",
       alertButtons: ["Concordo com os termos", 'Não concordo'],
-      alertsCommans: [() => { setshowAlerts(false), showCompFaceId() }, () => setshowAlerts(false)]
+      alertsCommans: [() => { setshowAlerts(false); showCompFaceId() }, () => setshowAlerts(false)]
     }
   }
 

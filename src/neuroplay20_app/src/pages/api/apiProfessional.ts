@@ -7,7 +7,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
         if(action === "getDataProfessional"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                const [data]:unknown[] = await connection.query(`
                     SELECT 
                         prof_name,
                         prof_profileImage
@@ -34,7 +34,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
             try{
                 const connection = await pool.getConnection();
 
-                const [data]:any[] = await connection.query(`
+                const [data]:unknown[] = await connection.query(`
                     SELECT 
                         stu_id,
                         stu_name,

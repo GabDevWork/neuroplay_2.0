@@ -166,8 +166,8 @@ export default function Home(){
                         <Image className="previousPageImage" alt="seta" height={100} width={100} src={"/images/arrow_back.svg"} onClick={()=>{ChangeMap("previous")}}></Image>
                     </div>:""
                 }
-                {cardsActivities.map((i)=>(
-                    <div className="columActivity">
+                {cardsActivities.map((i, index)=>(  
+                    <div className="columActivity" key={index}>
                         <div className={`columActivy${i}`}>
                             {i <= currentLevel ? 
                                 <div className={`cardActivity${i}`}></div>

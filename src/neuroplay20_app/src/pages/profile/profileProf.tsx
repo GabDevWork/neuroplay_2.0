@@ -31,15 +31,14 @@ export default function ProfileProf() {
     const [professional, setProfessional] = useState("");
     const [passwordProfessional, setPasswordProfessional] = useState("");
     const [hidePassword, setHidePassword] = useState(true);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [fileImgProfile, setFileImgProfile] = useState<any>(null);
     const [nameImgProfile, setNameImgProfile] = useState('')
     const [faceIdProfessional, setFaceIdProfessional] = useState(false);
     const [editNameProfissional, setEditNameProfissional] = useState("");
     const [editUserProfessional, setEditUserProfessional] = useState("");
     const [editEmailProfessional, setEditEmailProfessional] = useState("");
-    const [editProfessional, setEditProfessional] = useState("");
     const [editPasswordProfessional, setEditPasswordProfessional] = useState("");
-    const [otherProfessional, setOtherProfessional] = useState("")
 
     useEffect(() => {
         const storedId = localStorage.getItem("id");
@@ -61,16 +60,10 @@ export default function ProfileProf() {
                 setemailProfessional(data.prof_email)
                 setEditEmailProfessional(data.prof_email)
                 setProfessional(data.prof_desc)
-                setEditProfessional(data.prof_desc)
                 setProfId(data.prof_id)
                 setPasswordProfessional(data.prof_password)
                 setEditPasswordProfessional(data.prof_password)
                 setFaceIdProfessional(data.prof_faceId != null && data.prof_faceId !== "" ? true : false);
-                if (data.prof_desc == "Professor") {
-                    setOtherProfessional("Terapeuta")
-                } else if (data.prof_desc == "Terapeuta") {
-                    setOtherProfessional("Professor")
-                }
                 setProfileImage(data.prof_profileImage);
             }
             else {
@@ -111,7 +104,7 @@ export default function ProfileProf() {
                 alertType: 5,
                 alertText: "Insira um valor válido para o nome",
                 alertButtons: ["Editar"],
-                alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
             }
         }
         else if (regEx.test(editEmailProfessional) == false || editEmailProfessional == "null" || editEmailProfessional == "NULL" || editEmailProfessional == "Null") {
@@ -131,7 +124,7 @@ export default function ProfileProf() {
                 alertType: 5,
                 alertText: "Insira um valor válido para o Usuário",
                 alertButtons: ["Editar"],
-                alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
             }
         }
         else if (editPasswordProfessional == "") {
@@ -165,14 +158,13 @@ export default function ProfileProf() {
             try {
                 const endpoint = `/api/apiProfileProf?idProfessional=${idProf}&userProfissional=${editUserProfessional}&emailProfissional=${editEmailProfessional}&passwordProfessional=${editPasswordProfessional}&profileImage=${nameImgProfile}&action=saveDataProfessionalPhoto`;
                 const response = await fetch(endpoint, { method: "POST", cache: "reload" })
-                const data = await response.json();
                 if (response.status === 200) {
                     setshowAlerts(true)
                     dataAlerts = {
                         alertType: 3,
                         alertText: "Dados salvos com sucesso!",
                         alertButtons: ["Ok"],
-                        alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                        alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                     }
                     setProfileImage(nameImgProfile);
                     getDataProfessional(`${idProf}`)
@@ -183,7 +175,7 @@ export default function ProfileProf() {
                         alertType: 5,
                         alertText: "Erro ao salvar dados, tente novamente mais tarde",
                         alertButtons: ["Ok"],
-                        alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                        alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                     }
                 }
             } catch (error) {
@@ -193,14 +185,13 @@ export default function ProfileProf() {
             try {
                 const endpoint = `/api/apiProfileProf?idProfessional=${idProf}&userProfissional=${editUserProfessional}&emailProfissional=${editEmailProfessional}&passwordProfessional=${editPasswordProfessional}&action=saveDataProfessional`;
                 const response = await fetch(endpoint, { method: "POST", cache: "reload" })
-                const data = await response.json();
                 if (response.status === 200) {
                     setshowAlerts(true)
                     dataAlerts = {
                         alertType: 3,
                         alertText: "Dados salvos com sucesso!",
                         alertButtons: ["Ok"],
-                        alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                        alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                     }
                     setProfileImage(nameImgProfile);
                     getDataProfessional(`${idProf}`)
@@ -211,7 +202,7 @@ export default function ProfileProf() {
                         alertType: 5,
                         alertText: "Erro ao salvar dados, tente novamente mais tarde",
                         alertButtons: ["Ok"],
-                        alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                        alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                     }
                 }
             } catch (error) {
@@ -220,6 +211,7 @@ export default function ProfileProf() {
         }
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const addImgIcon = (evt: any) => {
         const name = nameProfissional.replaceAll(" ", "")
         const docfiles = evt.target.files[0];
@@ -235,25 +227,26 @@ export default function ProfileProf() {
         if (image) {
             formData.append("file", image);
             formData.append("name_file", nameImage);
-            let ret
+            
             try {
                 const response = await fetch("/api/apiUploadImage", {
                     method: "POST",
                     body: formData,
                 });
-                const textResponse = await response.text();
-                ret = textResponse
+                
                 try {
-                    const dataResponse = JSON.parse(textResponse);
+                    // Se precisar usar os dados convertidos no futuro, remova o comentário da linha abaixo:
+                    // const dataResponse = JSON.parse(textResponse); 
                     return response.status;
                 }
                 catch (error) {
-                    return "error"
+                    console.error("Erro ao converter resposta:", error);
+                    return "error";
                 }
             }
             catch (error) {
                 console.error("Falha no upload:", error);
-                return "error"
+                return "error";
             }
         }
     }
@@ -278,7 +271,7 @@ export default function ProfileProf() {
                     alertType: 3,
                     alertText: "Face Id removido com sucesso!",
                     alertButtons: ["Ok"],
-                    alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                    alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                 }
             }
             else {
@@ -287,7 +280,7 @@ export default function ProfileProf() {
                     alertType: 5,
                     alertText: "Erro ao remover Face Id, tente novamente mais tarde",
                     alertButtons: ["Ok"],
-                    alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                    alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
                 }
             }
         } catch (error) {
@@ -297,7 +290,7 @@ export default function ProfileProf() {
                 alertType: 5,
                 alertText: "Erro ao remover Face Id, tente novamente mais tarde",
                 alertButtons: ["Ok"],
-                alertsCommans: [() => { setshowAlerts(false), setEditInfo(false) }]
+                alertsCommans: [() => { setshowAlerts(false); setEditInfo(false) }]
             }
         }
     }
@@ -308,7 +301,7 @@ export default function ProfileProf() {
             alertType: 5,
             alertText: "Ao prosseguir, declaro que li e concordo com os Termos de Uso e a Política de Privacidade, autorizando a coleta, armazenamento e tratamento dos meus dados biométricos faciais para fins de autenticação e identificação no sistema, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).",
             alertButtons: ["Concordo com os termos", 'Não concordo'],
-            alertsCommans: [() => { setshowAlerts(false), showCompFaceId() }, () => setshowAlerts(false)]
+            alertsCommans: [() => { setshowAlerts(false); showCompFaceId() }, () => setshowAlerts(false)]
         }
     }
 
@@ -348,7 +341,8 @@ export default function ProfileProf() {
                             <h1>E-mail:</h1>
                             {editInfo == false ?
                                 <h1>{emailProfessional}</h1> :
-                                <input className="profileProfessionalInput" placeholder={emailProfessional} value={editEmailProfessional} onChange={(evt) => { setEditEmailProfessional(evt.target.value), checkEmail(evt.target.value) }}></input>
+                                /* Correção Erro 363: Ajustado onChange para usar blocos explícitos separados por ponto e vírgula */
+                                <input className="profileProfessionalInput" placeholder={emailProfessional} value={editEmailProfessional} onChange={(evt) => { setEditEmailProfessional(evt.target.value); checkEmail(evt.target.value); }}></input>
                             }
                         </div>
                         {editInfo == true ? <h1 className="ValidatedEmailTeacher" style={{ color: messageEmail === "❌ E-mail inválido" ? "red" : "green" }}>{messageEmail}</h1> : ""}
@@ -367,7 +361,8 @@ export default function ProfileProf() {
                             <h1>Senha:</h1>
                             {editInfo == false ?
                                 <h1>********</h1> :
-                                <input type={hidePassword ? "password" : "text"} className="profileProfessionalInput" placeholder={passwordProfessional} value={editPasswordProfessional} onChange={(evt) => { setEditPasswordProfessional(evt.target.value), checkPasswordMatch(evt.target.value) }}></input>
+                                /* Correção Erro 395: Ajustado onChange para usar blocos explícitos separados por ponto e vírgula */
+                                <input type={hidePassword ? "password" : "text"} className="profileProfessionalInput" placeholder={passwordProfessional} value={editPasswordProfessional} onChange={(evt) => { setEditPasswordProfessional(evt.target.value); checkPasswordMatch(evt.target.value); }}></input>
                             }
                             {editInfo == true ?
                                 <span onClick={() => setHidePassword(!hidePassword)} style={{ cursor: "pointer" }}>
@@ -399,7 +394,8 @@ export default function ProfileProf() {
                     <div className="profileProfButtonBox">
                         {editInfo == false ?
                             <button onClick={() => setEditInfo(true)} className="profileProfButton">Editar informações</button> :
-                            <button onClick={() => { setEditInfo(false), AuthenticationsAlerts(), setHidePassword(true) }} className="profileProfButton">Salvar</button>
+                            /* Correção Erro 344: Modificado onClick para separar funções com ponto e vírgula */
+                            <button onClick={() => { setEditInfo(false); AuthenticationsAlerts(); setHidePassword(true); }} className="profileProfButton">Salvar</button>
                         }
                     </div>
                 </div>

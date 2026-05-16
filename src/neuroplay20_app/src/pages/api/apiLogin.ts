@@ -19,7 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         try {
             const connection = await pool.getConnection();
-            const [rows_user]: any[] = await connection.query(`
+            const [rows_user]: unknown[] = await connection.query(`
                 SELECT prof_user AS username, prof_desc AS role, prof_id AS id 
                 FROM professional 
                 WHERE prof_user = ? AND prof_password = ?
@@ -51,7 +51,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         try {
             const connection = await pool.getConnection();
-
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const [rows]: any[] = await connection.query(`
                 SELECT prof_id as id, prof_faceId as face, prof_desc as role FROM professional
                 WHERE prof_faceId IS NOT NULL
@@ -62,12 +62,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
             connection.release();
 
-            for (let user of rows) {
+            for (const user of rows) {
                 let dbFace;
                 try {
                     dbFace = typeof user.face === 'string' ? JSON.parse(user.face) : user.face;
                 } catch (e) {
-                    console.error(`Erro ao fazer parse da face do usuário ID ${user.id}`);
+                    console.error(`Erro ao fazer parse da face do usuário ID ${user.id}`, e);
                     continue; 
                 }
 

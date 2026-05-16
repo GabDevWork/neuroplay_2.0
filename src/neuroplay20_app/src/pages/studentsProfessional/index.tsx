@@ -43,7 +43,7 @@ export default function StudentsProfessional(){
                     alertType: 1,
                     alertText: "Você ainda não possui alunos! Deseja cadastra-los agora?",
                     alertButtons: ["Cadastrar depois", "Cadastrar agora"],
-                    alertsCommans: [()=>{setshowAlerts(false), setQtdStudents(0)},()=>{router.push("/addStudents")}]
+                    alertsCommans: [()=>{setshowAlerts(false); setQtdStudents(0)},()=>{router.push("/addStudents")}]
                 }
             }else{
                 setshowAlerts(true)
@@ -78,8 +78,8 @@ export default function StudentsProfessional(){
                         <h1>User</h1>
                     </div>
                     <div className="infoStudentsContent">
-                        {studentsData.map((data)=>(
-                            <StudentsInfo studentsData={data}/>
+                        {studentsData.map((data, index)=>(
+                            <StudentsInfo key={index} studentsData={data}/>
                         ))}
                     </div>
                 </div>

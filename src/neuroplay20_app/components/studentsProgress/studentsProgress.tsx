@@ -2,7 +2,6 @@ import { TypeStudentsProgressData } from "../type";
 import Image from "next/image";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import { useState } from "react";
 interface studentsProps {
     studentsData: TypeStudentsProgressData;
 }
@@ -34,8 +33,10 @@ export default function StudentsProgress(props: studentsProps){
 
             //Monta as colunas e as linhas da tabela
             const tableColumn = ["Data e Hora", "N° Nível", "Tipo Nível", "Tipo de Ação", "Áudio / Resposta"];
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             const tableRows: any[] = [];
 
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             logs.forEach((log: any) => {
                 const logData = [
                     new Date(log.log_timestamp).toLocaleString('pt-BR'), // Formata a data para o Brasil
@@ -58,6 +59,7 @@ export default function StudentsProgress(props: studentsProps){
             doc.save(`Relatorio_${props.studentsData.stu_name}.pdf`);
 
         } catch (error) {
+            console.error("Erro detalhado ao gerar o PDF:", error);
             alert("Ocorreu um erro ao gerar o PDF.");
         }
     };

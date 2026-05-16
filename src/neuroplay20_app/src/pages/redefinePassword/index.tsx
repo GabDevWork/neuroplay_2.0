@@ -103,6 +103,7 @@ export default function RedefinePassword(){
             }
         }
     }catch(error){
+        console.log(error);
         setshowAlerts(true)
         dataAlerts = {
             alertType: 5,
@@ -122,7 +123,6 @@ export default function RedefinePassword(){
             endpont = `/api/apiRedefinePassword?userId=${idUser}&password=${password}&action=redefinePassStudent`;
         }
         const response=await fetch(endpont,{method: "POST", cache:"reload"})
-        const data = await response.json();
         if(response.status === 200){
             setshowAlerts(true)
             dataAlerts = {
@@ -141,6 +141,7 @@ export default function RedefinePassword(){
             }
         }
     }catch(error){
+        console.log(error);
         setshowAlerts(true)
         dataAlerts = {
             alertType: 5,

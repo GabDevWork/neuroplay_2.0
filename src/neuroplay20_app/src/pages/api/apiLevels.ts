@@ -7,7 +7,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
     if(action === "getDataLevel"){
       try{
         const connection = await pool.getConnection();
-        const [rows_dataActivitys]:any[] = await connection.query(`
+        const [rows_dataActivitys]:unknown[] = await connection.query(`
           SELECT 
             l.lev_name AS lType,
             l.lev_description AS lDescription,
@@ -48,7 +48,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
     else if(action === "getDataActivity"){
       try{
         const connection = await pool.getConnection();
-        const [rows_activitys]:any[] = await connection.query(`
+        const [rows_activitys]:unknown[] = await connection.query(`
          SELECT 
             act.act_question As question,
             act.act_optionA AS optionA,
@@ -80,7 +80,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
     else if(action === "getProgressLevel"){
       try{
         const connection = await pool.getConnection();
-        const [progress]:any[] = await connection.query(`
+        const [progress]:unknown[] = await connection.query(`
           SELECT MAX(prog_lev_id) AS prog_id FROM progress WHERE prog_stu_id = ?;
         `,[idStudent]);
         connection.release();

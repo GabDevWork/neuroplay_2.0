@@ -69,6 +69,7 @@ export default function Login() {
                 }
             }
         } catch (error) {
+            console.error(error);
             setshowAlerts(true)
             dataAlerts = {
                 alertType: 5,
@@ -169,6 +170,7 @@ export default function Login() {
         setModelsLoaded(true);
 
     } catch (error) {
+        console.error(error);
         setshowAlerts(true)
         dataAlerts = {
             alertType: 5,
@@ -190,14 +192,6 @@ export default function Login() {
             }
         } catch (err) {
             console.error("Erro ao acessar câmera:", err);
-        }
-    };
-
-    const stopCamera = () => {
-        const stream = videoRef.current?.srcObject as MediaStream;
-
-        if (stream) {
-            stream.getTracks().forEach((track) => track.stop());
         }
     };
 

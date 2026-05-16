@@ -1,11 +1,10 @@
 import Image from "next/image"
 import MenuTop from "../../../components/Top/menuTop"
 import { useState, useEffect } from "react"
-import { useRouter } from "next/router";
 import { TypeDataAlerts } from "../../../components/type"
 import Alerts from "../../../components/alerts/alerts";
 import { Chart as ChartJS, BarElement, LineElement, CategoryScale, Title, Legend, LinearScale, PointElement, Tooltip, ArcElement, Filler } from "chart.js";
-import { Bar, Line, Pie } from 'react-chartjs-2';
+import { Bar } from 'react-chartjs-2';
 
 ChartJS.register(ArcElement, BarElement, LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Title, Legend, Filler);
 

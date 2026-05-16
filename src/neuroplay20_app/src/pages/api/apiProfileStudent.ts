@@ -7,7 +7,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "getDataStudent"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                const [data]:unknown[] = await connection.query(`
                     SELECT * FROM student WHERE stu_id = ?;
                 `,[idStudent]
                 );
@@ -28,7 +28,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "saveDataStudentPhoto"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE student SET 
                     stu_user = ?,
                     stu_password = ?,
@@ -46,7 +46,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         }else if(action === "saveDataStudent"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE student SET 
                     stu_user = ?,
                     stu_password = ?
@@ -65,7 +65,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
         if(action === "deleteFaceId"){
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE student SET 
                     stu_faceId = NULL
                     WHERE stu_id = ?;
@@ -81,7 +81,7 @@ export default async function ApiProfile(req: NextApiRequest, res: NextApiRespon
             const { faceId } = req.body;
             try{
                 const connection = await pool.getConnection();
-                const [data]:any[] = await connection.query(`
+                await connection.query(`
                     UPDATE student SET 
                     stu_faceId = ?
                     WHERE stu_id = ?;
