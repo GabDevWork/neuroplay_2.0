@@ -69,7 +69,7 @@ export default function StudentRegister(){
     <div className="bodyStudentRegister">
       {showAlerts&& <Alerts dataAlert={dataAlerts}/>}
         <div>
-            <MenuTop menuOptions={false}/>
+            <MenuTop/>
         </div>
         <div className="registerAreaStudent">
             <div className="registerStudantLogo">

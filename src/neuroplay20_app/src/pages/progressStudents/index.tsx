@@ -72,6 +72,7 @@ export default function ProgressStudents(){
                         <h1>Nome</h1>
                         <h1>Nivel Atual</h1>
                         <h1>Data</h1>
+                        <h1>Relatorio de Audios</h1>
                     </div>
                     <div className="infoProgressStudentsContent">
                         {studentsData.map((data)=>(

@@ -36,7 +36,6 @@ export default function HomeProfessional(){
                 if(data.prof_profileImage != null || data.prof_profileImage != undefined || data.prof_profileImage != ''){
                     setImgProfessional(data.prof_profileImage);
                 }
-                console.log(data)
             }
             else{
                 setshowAlerts(true)

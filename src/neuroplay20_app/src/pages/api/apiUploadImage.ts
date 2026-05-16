@@ -54,7 +54,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       await fs.promises.rename(file.filepath, newFilePath);
 
-      console.log("Arquivo salvo:", newFilePath);
       return res.status(200).json({ success: true, filePath: `public/uploads/${newFileName}`});
 
     }catch (err) {

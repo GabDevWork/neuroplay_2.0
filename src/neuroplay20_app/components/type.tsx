@@ -27,6 +27,7 @@ export type TypeStudentsData = {
 }
 
 export type TypeStudentsProgressData = {
+    stu_id: number,
     stu_name: string,
     prog_lev_id: number,
     prog_date: string

@@ -193,6 +193,28 @@ export default function Activy(props: dataActivity) {
         setAnimalDescription("boxAnimalDescription")
     }
 
+    async function saveVoiceLog(audioType: string, transcribedText: string) {
+        try {
+            const bodyData = {
+                idStudent: props.dataLevel.levelStudentId,
+                idLevel: props.dataLevel.levelId,
+                idActivity: currentActivity ? (currentActivity as any).act_id : null, 
+                audioType: audioType,
+                audio: transcribedText // O texto que o sistema de voz entendeu
+            };
+
+            // Requisição assíncrona para não travar a tela
+            fetch('/api/apiLogAudio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyData)
+            }).catch(err => console.error("Erro ao registrar log de voz:", err));
+
+        } catch (error) {
+            console.error("Erro ao preparar log de voz:", error);
+        }
+    }
+
     const toggleListening = () => {
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
@@ -232,17 +254,21 @@ export default function Activy(props: dataActivity) {
                 const listaAceitos = variacoes[respostaCorreta] || [respostaCorreta];
                 const palavras = textoTranscrito.split(' ');
 
-                // 1. CASO DE ACERTO: Instantâneo (mesmo se for resultado intermediário)
+                //CASO DE ACERTO
                 const acertou = listaAceitos.some(p => palavras.includes(p));
 
                 if (acertou) {
+                    // Registra no banco de dados como correto e salva o que o sistema entendeu
+                    saveVoiceLog("CORRECT_ANSWER", textoTranscrito);
                     stopRecognition();
                     checkAnswer(currentActivity.answer);
-                    return; // Encerra a função aqui
+                    return; 
                 }
 
-                // 2. CASO DE ERRO: Só validamos o erro quando o navegador "confirma" o que ouviu (isFinal)
+                //CASO DE ERRO
                 if (result.isFinal && textoTranscrito !== "") {
+                    // Registra no banco de dados como erro e salva o que o sistema entendeu
+                    saveVoiceLog("WRONG_OPTION", textoTranscrito);
                     stopRecognition();
                     checkAnswer("ERRO_VOZ"); 
                     return;

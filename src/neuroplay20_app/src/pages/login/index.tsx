@@ -69,7 +69,13 @@ export default function Login() {
                 }
             }
         } catch (error) {
-            console.log(error)
+            setshowAlerts(true)
+            dataAlerts = {
+                alertType: 5,
+                alertText: "Erro inesperado no servidor, tente novamente mais tarde",
+                alertButtons: ["Ok"],
+                alertsCommans: [() => { setshowAlerts(false) }]
+            }
         }
     }
 
@@ -157,23 +163,19 @@ export default function Login() {
     const loadModels = async () => {
     try {
         const MODEL_URL = "/models";
-
-        console.log("🔄 Iniciando carregamento...");
-
         await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
-        console.log("✅ TinyFace carregado");
-
         await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL);
-        console.log("✅ Landmark carregado");
-
         await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL);
-        console.log("✅ Recognition carregado");
-
         setModelsLoaded(true);
-        console.log("🚀 Tudo carregado");
 
     } catch (error) {
-        console.error("❌ Erro ao carregar modelos:", error);
+        setshowAlerts(true)
+        dataAlerts = {
+            alertType: 5,
+            alertText: "Erro ao carregar modelos, tente novamente mais tarde",
+            alertButtons: ["Ok"],
+            alertsCommans: [() => { setshowAlerts(false) }]
+        }
     }
 };
 

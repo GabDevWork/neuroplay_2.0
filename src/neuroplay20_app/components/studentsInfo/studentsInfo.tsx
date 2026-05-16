@@ -1,11 +1,9 @@
-import Image from "next/image";
 import { TypeStudentsData } from "../type";
-
 interface studentsProps {
     studentsData: TypeStudentsData;
 }
 
-export default function StudentsInfo(props: studentsProps){
+export default function StudentsInfo(props: studentsProps) {
 
     return (
         <div className="bodyStudentsInfo">

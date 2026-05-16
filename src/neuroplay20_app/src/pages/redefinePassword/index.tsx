@@ -103,7 +103,13 @@ export default function RedefinePassword(){
             }
         }
     }catch(error){
-        console.log(error)
+        setshowAlerts(true)
+        dataAlerts = {
+            alertType: 5,
+            alertText: "Erro inesperado no servidor, tente novamente mais tarde",
+            alertButtons: ["Ok"],
+            alertsCommans: [()=>{setshowAlerts(false)}]
+        }
     }
   }  
 
@@ -135,7 +141,13 @@ export default function RedefinePassword(){
             }
         }
     }catch(error){
-        console.log(error)
+        setshowAlerts(true)
+        dataAlerts = {
+            alertType: 5,
+            alertText: "Erro inesperado no servidor, tente novamente mais tarde",
+            alertButtons: ["Ok"],
+            alertsCommans: [()=>{setshowAlerts(false)}]
+        }
     }
   } 
 
@@ -143,7 +155,7 @@ export default function RedefinePassword(){
     <div className="bodyRedefinePassword">
         {showAlerts&& <Alerts dataAlert={dataAlerts}/>}
         <div>
-            <MenuTop menuOptions={false}/>
+            <MenuTop/>
         </div>
         <div className="redefinePasswordArea">
             <div className="redefinePasswordLogo">

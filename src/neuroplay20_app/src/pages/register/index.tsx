@@ -20,7 +20,7 @@ export default function Login(){
 
   return (
     <div className="bodyCadastro">
-        <MenuTop menuOptions={false}/>
+        <MenuTop/>
         <h1 className="textWhoYou">Diga-me quem é você:</h1>
         <div className="boxOptionsRegister">
             {

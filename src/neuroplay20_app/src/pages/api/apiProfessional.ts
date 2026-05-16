@@ -36,6 +36,7 @@ export default async function Login(req: NextApiRequest, res: NextApiResponse){
 
                 const [data]:any[] = await connection.query(`
                     SELECT 
+                        stu_id,
                         stu_name,
                         stu_age,
                         stu_diagnostic,

@@ -39,7 +39,7 @@
 
 .infoProgressStudents{
     margin-top: 40px;
-    width: 340px;
+    width: 400px;
     background-color: #fff;
     box-shadow: 0px 5px 10px 0px #8d8d8d;
     padding: 20px 10px 10px 10px;
@@ -79,18 +79,24 @@
 
 .studentsProgress_contentC1{
     width: 100%;
-    margin: 10px 0px 10px 25px;
+    margin: 10px 20px 10px 15px;
     font-size: 7px;
 }
 
 .studentsProgress_ContentC2{
     width: 100%;
-    margin: 10px 0px 10px 40px;
+    margin: 10px 0px 10px 45px;
     font-size: 7px;
 }
 
 .studentsProgress_ContentC3{
     width: 100%;
-    margin: 10px 0px 10px 0px;
+    margin: 10px 20px 10px 10px;
+    font-size: 7px;
+}
+
+.studentsInfo_ContentC5{
+    width: 100%;
+    margin: 10px 0px 10px 40px;
     font-size: 7px;
 }
